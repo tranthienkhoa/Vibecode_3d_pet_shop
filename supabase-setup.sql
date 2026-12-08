@@ -1,4 +1,4 @@
--- Run this SQL in your Supabase SQL Editor to create tables, grants, and RLS policies for 3D Pet Shop.
+-- Run this SQL in your Supabase SQL Editor to create tables, grants, and tightened RLS policies for 3D Pet Shop.
 
 create table if not exists public.products (
   id text primary key,
@@ -24,55 +24,43 @@ create table if not exists public.custom_orders (
   created_at timestamp with time zone not null default now()
 );
 
--- Ensure anon and authenticated roles have table privileges
-grant usage on schema public to anon, authenticated;
-grant select, insert, update, delete on public.products to anon, authenticated;
-grant select, insert, update on public.custom_orders to anon, authenticated;
+-- Tightened grants:
+-- Public (anon/authenticated) can only SELECT products and INSERT custom_orders.
+-- Admin mutations (INSERT/UPDATE/DELETE products, SELECT/UPDATE custom_orders, upload images)
+-- are performed server-side using SUPABASE_SERVICE_ROLE_KEY after verifying the admin_auth cookie.
+grant usage on schema public to anon, authenticated, service_role;
+revoke all on public.products from anon, authenticated;
+grant select on public.products to anon, authenticated;
+grant all on public.products to service_role;
+
+revoke all on public.custom_orders from anon, authenticated;
+grant insert on public.custom_orders to anon, authenticated;
+grant all on public.custom_orders to service_role;
 
 -- Enable Row Level Security
 alter table public.products enable row level security;
 alter table public.custom_orders enable row level security;
 
--- Products policies
+-- Products policies: public SELECT only
 drop policy if exists "Allow public read on products" on public.products;
 create policy "Allow public read on products"
   on public.products for select
   using (true);
 
 drop policy if exists "Allow public insert on products" on public.products;
-create policy "Allow public insert on products"
-  on public.products for insert
-  with check (true);
-
 drop policy if exists "Allow public update on products" on public.products;
-create policy "Allow public update on products"
-  on public.products for update
-  using (true)
-  with check (true);
-
 drop policy if exists "Allow public delete on products" on public.products;
-create policy "Allow public delete on products"
-  on public.products for delete
-  using (true);
 
--- Custom orders policies
+-- Custom orders policies: public INSERT only
 drop policy if exists "Allow public read on custom_orders" on public.custom_orders;
-create policy "Allow public read on custom_orders"
-  on public.custom_orders for select
-  using (true);
-
 drop policy if exists "Allow public insert on custom_orders" on public.custom_orders;
 create policy "Allow public insert on custom_orders"
   on public.custom_orders for insert
   with check (true);
 
 drop policy if exists "Allow public update on custom_orders" on public.custom_orders;
-create policy "Allow public update on custom_orders"
-  on public.custom_orders for update
-  using (true)
-  with check (true);
 
--- Storage bucket for product images (public read, anon upload for testing; tighten before launch)
+-- Storage bucket for product images: public SELECT only; uploads go through /api/admin/upload
 insert into storage.buckets (id, name, public)
 values ('product-images', 'product-images', true)
 on conflict (id) do nothing;
@@ -83,6 +71,3 @@ create policy "Allow public read on product-images"
   using (bucket_id = 'product-images');
 
 drop policy if exists "Allow anon upload to product-images" on storage.objects;
-create policy "Allow anon upload to product-images"
-  on storage.objects for insert
-  with check (bucket_id = 'product-images');

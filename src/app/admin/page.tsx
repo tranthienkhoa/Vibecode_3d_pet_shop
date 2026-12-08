@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { Lock, LogOut, Package, ShoppingBag } from "lucide-react";
 import { Header } from "@/components/Header";
-import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
@@ -46,9 +46,9 @@ export default async function AdminPage({
   async function loginAction(formData: FormData) {
     "use server";
     const password = String(formData.get("password") ?? "");
-    const expectedPassword = process.env.ADMIN_PASSWORD || "admin123";
+    const expectedPassword = process.env.ADMIN_PASSWORD;
 
-    if (password === expectedPassword) {
+    if (expectedPassword && password === expectedPassword) {
       const store = await cookies();
       store.set(ADMIN_COOKIE, "1", {
         httpOnly: true,
@@ -70,12 +70,17 @@ export default async function AdminPage({
 
   async function updateStatusAction(formData: FormData) {
     "use server";
+    const cookieStore = await cookies();
+    if (cookieStore.get(ADMIN_COOKIE)?.value !== "1") {
+      redirect("/admin");
+    }
     const id = String(formData.get("id") ?? "");
     const status = String(formData.get("status") ?? "");
     if (!id || !STATUSES.includes(status as (typeof STATUSES)[number])) {
       return;
     }
-    const { error } = await supabase
+    const adminClient = getSupabaseAdmin();
+    const { error } = await adminClient
       .from("custom_orders")
       .update({ status })
       .eq("id", id);
@@ -144,7 +149,8 @@ export default async function AdminPage({
   if (!isSupabaseConfigured) {
     fetchError = "Supabase is not configured in .env.local.";
   } else {
-    const { data, error } = await supabase
+    const adminClient = getSupabaseAdmin();
+    const { data, error } = await adminClient
       .from("custom_orders")
       .select("id, pet_name, pet_type, size, note, status, created_at")
       .order("created_at", { ascending: false });

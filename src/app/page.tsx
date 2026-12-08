@@ -4,7 +4,12 @@ import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ProductCard } from "@/components/ProductCard";
 import { products as fallbackProducts, type Product } from "@/data/products";
-import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import {
+  getSupabaseAdmin,
+  isSupabaseConfigured,
+  isSupabaseServiceRoleConfigured,
+  supabase,
+} from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
@@ -20,9 +25,15 @@ async function getProducts(): Promise<Product[]> {
     }
 
     if (!data || data.length === 0) {
-      await supabase
-        .from("products")
-        .upsert(fallbackProducts, { onConflict: "id" });
+      if (isSupabaseServiceRoleConfigured) {
+        try {
+          await getSupabaseAdmin()
+            .from("products")
+            .upsert(fallbackProducts, { onConflict: "id" });
+        } catch {
+          // Ignore seed error
+        }
+      }
       return fallbackProducts;
     }
 

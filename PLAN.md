@@ -236,7 +236,7 @@ Kiểm tra pass:
 - Gửi link Vercel cho 3 người khác mở được, đặt hàng test được.
 - Đổi [ ] thành [x] ở đầu Phase 6, rồi DỪNG. Project xong.
 
-## Phase 7 - Design Polish with Stitch - [ ] LÀM TRƯỚC KHI DEPLOY THẬT
+## Phase 7 - Design Polish with Stitch - [x] DONE (xác nhận qua ảnh trang chủ 2026-12-08)
 
 Deploy tạm dừng vì web hiện tại xấu, chưa chuyên nghiệp. Làm đẹp trước rồi mới deploy.
 Model nên dùng: Pro cho Antigravity, Stitch free cho thiết kế.
@@ -265,7 +265,7 @@ Kiểm tra pass:
 - Mở localhost trên điện thoại, trang chủ nhìn giống shop thật, ảnh lớn, nút rõ, không còn giống web mẫu mặc định.
 - Đổi [ ] thành [x] ở đầu Phase 7, rồi mới làm Phase 6 Deploy thật.
 
-## Phase 8 - Admin Quản Lý Sản Phẩm (CRUD) - [ ] LÀM TRƯỚC KHI DEPLOY THẬT
+## Phase 8 - Admin Quản Lý Sản Phẩm (CRUD) - [x] LÀM TRƯỚC KHI DEPLOY THẬT
 
 Vấn đề: Database Supabase đã có bảng products từ Phase 5, nhưng trang /admin hiện chỉ xem được custom_orders, chưa có chỗ thêm/sửa/xóa sản phẩm. Hiện tại muốn thêm sản phẩm phải sửa file src/data/products.ts hoặc chạy SQL bằng tay, rất cực.
 Mục tiêu: Thêm/sửa/xóa sản phẩm bằng form trong trình duyệt, không cần sửa code, không cần chạy SQL. Lưu vào Supabase, trang chủ tự cập nhật sau khi refresh.
@@ -360,7 +360,7 @@ Kiểm tra pass:
 - Bấm đổi màu Brown rồi Pink, mẫu 3D (hoặc ảnh preview) đổi màu theo ngay.
 - Đổi [ ] thành [x] ở đầu Phase 10, rồi mới làm Phase 6 Deploy thật.
 
-## Phase 11 - Đưa Code Lên GitHub Version 1 - [ ] LÀM NGAY ĐỂ LƯU BẢN SAO
+## Phase 11 - Đưa Code Lên GitHub Version 1 - [x] LÀM NGAY ĐỂ LƯU BẢN SAO
 
 Mục tiêu: Lưu toàn bộ code hiện tại lên GitHub làm bản v1, để không mất code, và để sau này Vercel deploy từ GitHub. Không phải deploy lên mạng thật ở phase này.
 
@@ -374,6 +374,78 @@ Làm đúng các việc này:
 Kiểm tra pass:
 - Mở github.com/<username>/3d-pet-shop thấy đủ file src, package.json, PLAN.md, README.md, không thấy file .env.local.
 - Đổi [ ] thành [x] ở đầu Phase 11.
+
+## Phase 12 - Bảo Mật + Dọn Dẹp Trước Launch - [x]
+
+Mục tiêu: Web an toàn để lên mạng thật, không còn mật khẩu mặc định, không còn dữ liệu test.
+1. Xóa sản phẩm test duck $99 và sản phẩm test a $99 trong /admin/products và trong Supabase.
+2. Đổi ADMIN_PASSWORD từ admin123 thành mật khẩu mạnh mới trong .env.local và ghi chú phải đổi trên Vercel, không hardcode mật khẩu trong code.
+3. Siết RLS: products chỉ cho public SELECT, custom_orders chỉ cho public INSERT và SELECT của chính mình nếu có, UPDATE/DELETE products và custom_orders chỉ Admin qua API route có kiểm tra cookie admin. Ghi rõ SQL mới vào supabase-setup.sql, chạy lại trên Supabase.
+4. Tạo file .env.example liệt kê tất cả biến cần có, không ghi giá trị thật.
+5. Kiểm tra không còn key thật, không còn console.log debug, không còn link Duck.glb test trong code chính.
+Kiểm tra pass: npm run build pass, vào /admin không đăng nhập được bằng admin123 nữa, thử gọi API xóa sản phẩm không có cookie admin thì bị chặn, .env.local không có trên GitHub.
+Đổi [ ] thành [x] ở đầu Phase 12.
+
+## Phase 13 - Trải Nghiệm Mua Hàng Đầy Đủ - [ ]
+
+Mục tiêu: Khách tìm được món muốn mua, đặt xong biết đơn đi đâu.
+1. Thêm Search + Filter + Sort ở trang chủ: ô tìm theo tên, lọc theo loại Dog/Cat/Other, lọc theo giá dưới $35 / $35-45 / trên $45, sắp xếp theo giá tăng/giảm và tên A-Z.
+2. Tạo trang /checkout/success: sau khi checkout test thành công hiện mã đơn, tổng tiền, nút Back to Shop và nút Track Order.
+3. Tạo trang /orders/[id] hoặc /track: nhập mã đơn hoặc email để xem trạng thái New / Printing / Shipped.
+4. Lưu đơn hàng thật vào bảng orders trong Supabase khi checkout, không chỉ lưu trong localStorage.
+5. Thêm Toast thông báo khi Add to Cart thành công, khi xóa khỏi giỏ, khi lưu sản phẩm trong Admin.
+Kiểm tra pass: npm run build pass, tìm "corgi" ra đúng 1 sản phẩm, lọc giá dưới $35 ra đúng danh sách, đặt hàng test xong thấy trang success có mã đơn, vào /track thấy trạng thái đơn đó.
+Đổi [ ] thành [x] ở đầu Phase 13.
+
+## Phase 14 - Trang Nội Dung + Pháp Lý + Lỗi - [ ]
+
+Mục tiêu: Web nhìn như shop thật, có đủ trang để khách tin tưởng và Google không phạt.
+1. Tạo các trang: /about, /contact (form liên hệ lưu vào Supabase), /faq, /shipping, /returns, /privacy, /terms.
+2. Làm Footer đầy đủ: link tới tất cả trang trên, link Shop, Custom Order, email, social.
+3. Tạo trang 404 riêng theo design Phase 7, có nút Back to Home.
+4. Thêm Loading state và Error state cho trang chủ, trang chi tiết, giỏ hàng.
+5. Thêm Breadcrumb ở trang chi tiết: Home / Shop / Tên sản phẩm.
+Kiểm tra pass: npm run build pass, mở từng trang /about, /contact, /faq, /shipping, /returns, /privacy, /terms đều hiện đúng nội dung, mở 1 link sai thì thấy trang 404 đẹp, Footer hiện đủ link trên mobile và desktop.
+Đổi [ ] thành [x] ở đầu Phase 14.
+
+## Phase 15 - Email + Newsletter - [ ]
+
+Mục tiêu: Có đơn mới là Admin biết ngay, khách nhận được xác nhận.
+1. Thêm form Newsletter ở Footer: nhập email, lưu vào bảng newsletter_subscribers trong Supabase, hiện thông báo đã đăng ký.
+2. Khi khách gửi Custom Order thì gửi email thông báo cho Admin (dùng Resend hoặc Supabase Edge Function, ghi rõ key cần thêm vào .env.local là RESEND_API_KEY, nếu chưa có key thì chỉ lưu vào Supabase và hiện log).
+3. Khi checkout thành công thì hiện thông báo sẽ gửi email xác nhận, lưu email khách vào bảng orders.
+Kiểm tra pass: npm run build pass, đăng ký newsletter xong vào Supabase thấy email đó, gửi 1 đơn Custom xong vào /admin thấy đơn đó với status New.
+Đổi [ ] thành [x] ở đầu Phase 15.
+
+## Phase 16 - SEO + Hiệu Năng + Analytics - [ ]
+
+Mục tiêu: Google tìm được web, web load nhanh, biết khách vào từ đâu.
+1. Thêm metadata cho từng trang: title, description, Open Graph, Twitter Card, canonical.
+2. Tạo file public/robots.txt, public/sitemap.xml tự tạo từ danh sách sản phẩm, public/favicon.ico theo logo shop.
+3. Dùng next/image cho tất cả ảnh sản phẩm, thêm loading lazy, thêm alt text.
+4. Thêm Google Analytics hoặc Plausible (chỉ cần thêm biến NEXT_PUBLIC_GA_ID vào .env.local, nếu chưa có thì để placeholder).
+5. Kiểm tra tốc độ bằng Lighthouse, sửa lỗi lớn nếu có.
+Kiểm tra pass: npm run build pass, mở View Source thấy meta title/description đúng từng trang, mở /robots.txt và /sitemap.xml được, ảnh sản phẩm load bằng next/image.
+Đổi [ ] thành [x] ở đầu Phase 16.
+
+## Phase 17 - Test Tự Động Playwright - [ ]
+
+Mục tiêu: Sửa code không cần test tay lại từ đầu, chạy 1 lệnh là test hết.
+1. Cài @playwright/test, tạo folder tests/e2e với 6 file: homepage.spec.ts, product.spec.ts, cart.spec.ts, checkout.spec.ts, custom.spec.ts, admin.spec.ts như đã mô tả trong Phase 12 cũ.
+2. Thêm script "test:e2e": "playwright test" vào package.json.
+3. Chạy npx playwright test, sửa lỗi cho tới khi tất cả test pass.
+Kiểm tra pass: npm run build pass, npm run test:e2e báo tất cả test passed.
+Đổi [ ] thành [x] ở đầu Phase 17.
+
+## Phase 18 - Biến Thành Template Tái Dùng Cho Nhiều Web - [ ]
+
+Mục tiêu: Từ web này clone ra web khác trong 30 phút, chỉ đổi config, không sửa code logic.
+1. Tạo file src/config/site.ts chứa toàn bộ thứ đổi theo từng shop: siteName, tagline, logo, colors, fonts, currency, contactEmail, socialLinks, heroTitle, heroDescription, features, categories.
+2. Sửa Header, Hero, Footer, ProductCard, trang chủ, trang chi tiết để đọc từ site.ts thay vì hardcode chữ "3D Pet Shop", màu cam, và các câu mô tả.
+3. Tạo file TEMPLATE-GUIDE.md ở root: hướng dẫn clone repo, đổi tên shop trong site.ts, đổi 10 sản phẩm mẫu trong Supabase, đổi ảnh trong Storage, đổi biến môi trường, deploy lên Vercel, checklist 10 bước.
+4. Tạo file .env.example đầy đủ, cập nhật README.md với mục "How to reuse this template for a new shop".
+Kiểm tra pass: npm run build pass, đổi siteName trong site.ts thành tên khác, refresh web thấy tên shop, Hero, Footer đổi theo mà không cần sửa file khác, đọc TEMPLATE-GUIDE.md làm theo được từ đầu tới cuối.
+Đổi [ ] thành [x] ở đầu Phase 18, rồi mới làm Phase 6 Deploy thật.
 
 ## Học code sau mỗi phase
 

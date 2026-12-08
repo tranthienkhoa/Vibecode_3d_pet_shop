@@ -22,6 +22,23 @@ export const isSupabaseConfigured =
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
 
+export const isSupabaseServiceRoleConfigured = Boolean(
+  process.env.SUPABASE_SERVICE_ROLE_KEY &&
+    !process.env.SUPABASE_SERVICE_ROLE_KEY.includes("placeholder")
+);
+
+export function getSupabaseAdmin() {
+  const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!serviceRoleKey || serviceRoleKey.includes("placeholder")) {
+    throw new Error(
+      "Missing SUPABASE_SERVICE_ROLE_KEY in .env.local. Add it and restart the dev server."
+    );
+  }
+  return createClient(supabaseUrl, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
 export async function uploadProductImage(file: File): Promise<string> {
   const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
   const filePath = `${Date.now()}-${safeName}`;

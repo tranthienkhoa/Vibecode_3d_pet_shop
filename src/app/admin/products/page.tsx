@@ -5,7 +5,12 @@ import { LogOut, Package, ShoppingBag } from "lucide-react";
 import { AdminProductsManager } from "@/components/AdminProductsManager";
 import { Header } from "@/components/Header";
 import { products as fallbackProducts, type Product } from "@/data/products";
-import { isSupabaseConfigured, supabase } from "@/lib/supabase";
+import {
+  getSupabaseAdmin,
+  isSupabaseConfigured,
+  isSupabaseServiceRoleConfigured,
+  supabase,
+} from "@/lib/supabase";
 
 export const dynamic = "force-dynamic";
 
@@ -33,7 +38,10 @@ export default async function AdminProductsPage() {
     fetchError = "Supabase is not configured in .env.local.";
     productList = fallbackProducts;
   } else {
-    const { data, error } = await supabase
+    const client = isSupabaseServiceRoleConfigured
+      ? getSupabaseAdmin()
+      : supabase;
+    const { data, error } = await client
       .from("products")
       .select("*")
       .order("name", { ascending: true });
@@ -42,12 +50,14 @@ export default async function AdminProductsPage() {
       fetchError = error.message;
       productList = fallbackProducts;
     } else if (!data || data.length === 0) {
-      const { error: seedError } = await supabase
-        .from("products")
-        .upsert(fallbackProducts, { onConflict: "id" });
+      if (isSupabaseServiceRoleConfigured) {
+        const { error: seedError } = await getSupabaseAdmin()
+          .from("products")
+          .upsert(fallbackProducts, { onConflict: "id" });
 
-      if (seedError) {
-        fetchError = `Auto-seed failed: ${seedError.message}`;
+        if (seedError) {
+          fetchError = `Auto-seed failed: ${seedError.message}`;
+        }
       }
       productList = fallbackProducts;
     } else {

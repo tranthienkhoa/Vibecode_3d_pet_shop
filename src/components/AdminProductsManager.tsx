@@ -4,7 +4,6 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Pencil, Plus, Trash2, Upload } from "lucide-react";
 import type { Product } from "@/data/products";
-import { supabase, uploadProductImage } from "@/lib/supabase";
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -156,14 +155,21 @@ export function AdminProductsManager({
     try {
       let finalImageUrl = image.trim();
       if (selectedFile) {
-        try {
-          finalImageUrl = await uploadProductImage(selectedFile);
-        } catch (uploadErr) {
-          const msg =
-            uploadErr instanceof Error ? uploadErr.message : "Upload failed.";
-          setError(`Image upload failed: ${msg}`);
+        const uploadForm = new FormData();
+        uploadForm.append("file", selectedFile);
+        const uploadRes = await fetch("/api/admin/upload", {
+          method: "POST",
+          body: uploadForm,
+        });
+        const uploadJson = (await uploadRes.json()) as {
+          publicUrl?: string;
+          error?: string;
+        };
+        if (!uploadRes.ok || !uploadJson.publicUrl) {
+          setError(`Image upload failed: ${uploadJson.error ?? "Upload failed."}`);
           return;
         }
+        finalImageUrl = uploadJson.publicUrl;
       }
 
       if (!finalImageUrl) {
@@ -182,13 +188,15 @@ export function AdminProductsManager({
       };
 
       if (editingId) {
-        const { error: updateError } = await supabase
-          .from("products")
-          .update(payload)
-          .eq("id", editingId);
+        const res = await fetch("/api/admin/products", {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ id: editingId, ...payload }),
+        });
+        const resJson = (await res.json()) as { error?: string };
 
-        if (updateError) {
-          setError(`Failed to update product: ${updateError.message}`);
+        if (!res.ok) {
+          setError(`Failed to update product: ${resJson.error ?? "Request failed."}`);
           return;
         }
 
@@ -202,12 +210,15 @@ export function AdminProductsManager({
         const newId = slugify(payload.name);
         const newProduct: Product = { id: newId, ...payload };
 
-        const { error: insertError } = await supabase
-          .from("products")
-          .insert(newProduct);
+        const res = await fetch("/api/admin/products", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(newProduct),
+        });
+        const resJson = (await res.json()) as { error?: string };
 
-        if (insertError) {
-          setError(`Failed to add product: ${insertError.message}`);
+        if (!res.ok) {
+          setError(`Failed to add product: ${resJson.error ?? "Request failed."}`);
           return;
         }
 
@@ -247,13 +258,14 @@ export function AdminProductsManager({
     }
 
     try {
-      const { error: deleteError } = await supabase
-        .from("products")
-        .delete()
-        .eq("id", product.id);
+      const res = await fetch(
+        `/api/admin/products?id=${encodeURIComponent(product.id)}`,
+        { method: "DELETE" }
+      );
+      const resJson = (await res.json()) as { error?: string };
 
-      if (deleteError) {
-        setError(`Failed to delete product: ${deleteError.message}`);
+      if (!res.ok) {
+        setError(`Failed to delete product: ${resJson.error ?? "Request failed."}`);
         return;
       }
 
@@ -315,12 +327,15 @@ export function AdminProductsManager({
 
     setImporting(true);
     try {
-      const { error: insertError } = await supabase
-        .from("products")
-        .insert(parsedRows);
+      const res = await fetch("/api/admin/products", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ products: parsedRows }),
+      });
+      const resJson = (await res.json()) as { error?: string };
 
-      if (insertError) {
-        setError(`Bulk import failed: ${insertError.message}`);
+      if (!res.ok) {
+        setError(`Bulk import failed: ${resJson.error ?? "Request failed."}`);
         return;
       }
 

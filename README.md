@@ -1,36 +1,36 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# 3D Pet Shop
 
-## Getting Started
+Custom 3D printed pet figurines web application built with Next.js 15, TypeScript, Tailwind CSS v4, shadcn/ui, React Three Fiber, Stripe (Test Mode), and Supabase.
 
-First, run the development server:
+## Run Locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Environment Variables
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Configure these in `.env.local` (and in Vercel Project Settings -> Environment Variables):
 
-## Learn More
+- `NEXT_PUBLIC_SUPABASE_URL`
+- `NEXT_PUBLIC_SUPABASE_ANON_KEY` (or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`)
+- `ADMIN_PASSWORD` (defaults to `admin123` if unset)
+- `STRIPE_SECRET_KEY` (Test Mode `sk_test_...`)
 
-To learn more about Next.js, take a look at the following resources:
+## Deployment
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Vercel URL:** `<add-your-vercel-url-here-after-deploy>`
+- Import the repository in [Vercel](https://vercel.com/new), add the environment variables above, and deploy.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Completed Phases
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Phase 0 - Setup
+- Phase 1 - Homepage + Catalog
+- Phase 2 - Product Detail + 3D Viewer
+- Phase 3 - Cart + Checkout Stripe Test
+- Phase 4 - Custom Order Form
+- Phase 5 - Supabase Database + Admin
+- Phase 6 - Deploy + Launch (build & mobile-ready)

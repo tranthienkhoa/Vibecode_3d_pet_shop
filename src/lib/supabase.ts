@@ -1,0 +1,23 @@
+import { createClient } from "@supabase/supabase-js";
+
+// NOTE: Create a free project at https://supabase.com and set these values
+// in your .env.local file before using Supabase in production.
+const PLACEHOLDER_URL = "https://placeholder-project.supabase.co";
+const PLACEHOLDER_ANON_KEY = "placeholder-anon-key";
+
+const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || PLACEHOLDER_URL;
+const supabaseAnonKey =
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+  process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ||
+  PLACEHOLDER_ANON_KEY;
+
+export const isSupabaseConfigured =
+  Boolean(process.env.NEXT_PUBLIC_SUPABASE_URL) &&
+  Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ||
+      process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
+  ) &&
+  !supabaseUrl.includes("placeholder-project") &&
+  !supabaseAnonKey.includes("placeholder-anon-key");
+
+export const supabase = createClient(supabaseUrl, supabaseAnonKey);

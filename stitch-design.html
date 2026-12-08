@@ -1,0 +1,1783 @@
+<!-- Homepage -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Pet Shop — Custom 3D Pet Figurines</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B35',
+        'on-primary': '#2B2118',
+        'primary-hover': '#F3632D',
+        'primary-container': '#FFEDE8',
+        'on-primary-container': '#832600',
+        'secondary': '#51443A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F7F0E8',
+        'on-secondary-container': '#2B2118',
+        'surface': '#FFF8F0',
+        'on-surface': '#2B2118',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2B2118',
+        'surface-container-low': '#F7F0E8',
+        'surface-container': '#F2DFD1',
+        'on-surface-muted': '#695C51',
+        'outline': '#837468',
+        'outline-variant': '#E8E1DA',
+        'success': '#1B6D24',
+        'on-success': '#FFFFFF',
+        'success-container': '#C8FFBF',
+        'on-success-container': '#003909',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header Shell -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="Homepage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">3D Pet Shop</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="Homepage.html" class="font-label text-label-lg text-on-primary-container border-b-2 border-primary pb-0.5" data-design-text-token="label-lg">Shop Figurines</a>
+          <a href="../custom-order/CustomOrder.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Custom Order</a>
+          <a href="../product-detail/ProductDetail.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">3D Preview</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../custom-order/CustomOrder.html" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span>
+            <span data-design-text-token="label-md">Custom Pet</span>
+          </a>
+          <a href="../shopping-cart/ShoppingCart.html" aria-label="Shopping cart with 2 items" class="relative inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded-lg bg-surface-card border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-md hidden sm:inline" data-design-text-token="label-md">Cart</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+          <button type="button" id="mobile-menu-btn" aria-label="Toggle menu" aria-expanded="false" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline-variant text-on-surface hover:bg-surface-container-low">
+            <span class="material-symbols-outlined" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Navigation -->
+      <div id="mobile-menu" class="hidden md:hidden border-t border-outline-variant bg-surface-card px-gutter-lg py-gutter-md">
+        <nav class="flex flex-col gap-gutter-sm">
+          <a href="Homepage.html" class="font-label text-label-lg text-on-primary-container py-2">Shop Figurines</a>
+          <a href="../custom-order/CustomOrder.html" class="font-label text-label-lg text-on-surface py-2">Custom Order</a>
+          <a href="../product-detail/ProductDetail.html" class="font-label text-label-lg text-on-surface py-2">3D Preview</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-gutter-lg pt-gutter-xl pb-section">
+        <div class="bg-surface-card rounded-xl border border-outline-variant shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center">
+          <div class="lg:col-span-6 p-gutter-xl lg:p-12 flex flex-col gap-gutter-lg">
+            <div class="inline-flex items-center gap-gutter-sm self-start px-3.5 py-1.5 rounded-full bg-primary-container text-on-primary-container">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+              <span class="font-label text-label-md" data-design-text-token="label-md">4.9 ★ from 2,400+ pet parents</span>
+            </div>
+
+            <div class="flex flex-col gap-gutter-md">
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+                Custom 3D Pet Figurines
+              </h1>
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-muted text-pretty max-w-prose">
+                Hand-finished, full-color 3D printed keepsakes sculpted from your favorite photos. Crafted with warm matte resin to capture every ear tilt, whisker, and wagging tail.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+              <a href="#catalog" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Shop Now</span>
+                <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
+              </a>
+              <a href="../custom-order/CustomOrder.html" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-lg bg-surface-card text-on-surface border border-outline-variant font-label text-label-lg hover:bg-surface-container-low transition-colors duration-state-change ease-state-change">
+                <span data-design-text-token="label-lg">Upload Pet Photo</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 p-gutter-md lg:p-gutter-lg">
+            <div class="rounded-lg overflow-hidden bg-surface-container-low aspect-[16/10] lg:aspect-[4/3]">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwWQpO75N7TBgn7q0_pe9N46n-n0rbJO_ds__A--0OCJEza5lPIl8TjgDobhg_-etLhfZAtzyqqbPnzmhWrEdm8MTMxtYt_iu65FjyJv70uTdKJoun6HPN21ZnsoRtQrxk7Q8J3CtN3OGCgnKlzfB-80d-V46EXjg-0aorFlI7Kqes6-16K7WWtlwbvsyl_yX8vDPaPthn9aW8RedX4ygMjxxiuYQaJhmgbcbqVGaMLaAPzaVca3fqgOwj" alt="Handcrafted 3D printed golden retriever, calico cat, and corgi figurines on a warm oak shelf" class="w-full h-full object-cover">
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Trust Bar -->
+      <section class="max-w-7xl mx-auto px-gutter-lg pb-section">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg">
+          <div class="bg-surface-card rounded-lg border border-outline-variant p-gutter-lg flex items-center gap-gutter-md shadow-sm">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-primary-container text-on-primary-container shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">view_in_ar</span>
+            </span>
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Free 3D Sculpt Proof</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Preview and approve your 3D model before we print.</p>
+            </div>
+          </div>
+
+          <div class="bg-surface-card rounded-lg border border-outline-variant p-gutter-lg flex items-center gap-gutter-md shadow-sm">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-primary-container text-on-primary-container shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">palette</span>
+            </span>
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Hand-Painted Matte Resin</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">0.05mm precision detail with UV-safe satin finish.</p>
+            </div>
+          </div>
+
+          <div class="bg-surface-card rounded-lg border border-outline-variant p-gutter-lg flex items-center gap-gutter-md shadow-sm">
+            <span class="inline-flex items-center justify-center w-12 h-12 rounded-md bg-primary-container text-on-primary-container shrink-0">
+              <span class="material-symbols-outlined" aria-hidden="true">local_shipping</span>
+            </span>
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Insured Studio Delivery</h2>
+              <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Free U.S. shipping over $75 in cushioned keepsake boxes.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Catalog Grid of 10 Pet Figurines (3 cols desktop, 1 col mobile) -->
+      <section id="catalog" class="max-w-7xl mx-auto px-gutter-lg pb-section">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md mb-gutter-xl">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Signature Pet Figurines</h2>
+            <p class="font-body text-body-md text-on-surface-muted" data-design-text-token="body-md">Choose a classic breed edition or customize colors and size on the next step.</p>
+          </div>
+          <span class="font-label text-label-md text-on-surface-muted tabular-nums" data-design-text-token="label-md">Showing 10 figurines</span>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- 1. Golden Retriever -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change">
+            <div class="p-gutter-md pb-0">
+              <div class="w-full aspect-square rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1HCXHpEk9Ra9uMhm2zhlFDbevVCZD5SZjtjJeWoMSj7q5o7LwPsFjYwLQV6LWcCVLqL0UgZOGyTkad4qzaAaMUq8Qh3ybAHXueQCeqGj8fWbyqueU84e0NRokC22bQQYpJnmyCNJFs0TNb0RU82EuELB45T2Ijj6JzH8TjiPDXVVxVM3TQVDCaDJWYceBC3g6ke4HWWI-qhZU0V2ORM7SzY6znAvfcY-c1utc9w9DwriUsYJpbdCf_etns4I" alt="3D printed Golden Retriever figurine" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface-card" data-design-text-token="title-lg">Golden Retriever</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Warm honey coat · 3 sizes</p>
+                </div>
+                <span class="font-headline text-title-lg text-on-surface-card tabular-nums" data-design-text-token="title-lg">$58.00</span>
+              </header>
+              <a href="../product-detail/ProductDetail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Pembroke Welsh Corgi -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change">
+            <div class="p-gutter-md pb-0">
+              <div class="w-full aspect-square rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAxZkTV8iN8lWX406njyCbVnyBfyUqCLt0Z2ILrYVfNLR6cHeDvwR-tByz1fY9cpRm-NIhZ01ObqU_uTRdmLUidr9flqCloWiwf8Lt22dAFocoPCkwSWa73xJ4O3caeFVUO_Sak4U_HzKvn6iDTsq1dOkOnKmoycP3XIuRQ9fMYjxlXey0u4S8IRCLtaH2D0fNLE7p7cmzMStcwSZY5W1fpC-lGzvy54I8DLNL39ipnt9N9RCRuaTFq" alt="3D printed Pembroke Welsh Corgi figurine" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface-card" data-design-text-token="title-lg">Pembroke Welsh Corgi</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Perked ears · 3 sizes</p>
+                </div>
+                <span class="font-headline text-title-lg text-on-surface-card tabular-nums" data-design-text-token="title-lg">$54.00</span>
+              </header>
+              <a href="../product-detail/ProductDetail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 3. Calico Studio Cat -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change">
+            <div class="p-gutter-md pb-0">
+              <div class="w-full aspect-square rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQdrcQ_hsBtFXMxEwvZEPr2yNECUPzPLyOkqTiIuXPCTtAaBOAd8Q07hebWga4_Nf1HqPiHJwRu0jpIgiy6VbSpsEq5_zlSVqzGIBV8NUYfxh4eo33koI8kW6QeInbRGWaAOn2t2NKCF6mVDXkk80LD6gayNMJ7HYg5Ov0TvQa5PggeMKd817HUjBQJIkvu-NAOjGHm9C-WFVMJuFOeUSnoEERmthjueEnXoc_qoNDL68HFHWKFkk" alt="3D printed Calico cat figurine" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface-card" data-design-text-token="title-lg">Calico Studio Cat</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Curled tail pose · 3 sizes</p>
+                </div>
+                <span class="font-headline text-title-lg text-on-surface-card tabular-nums" data-design-text-token="title-lg">$52.00</span>
+              </header>
+              <a href="../product-detail/ProductDetail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 4. Fawn French Bulldog -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change">
+            <div class="p-gutter-md pb-0">
+              <div class="w-full aspect-square rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBnrCn3AvGt904Hdb7y41Rj1iKpf3IzIrwYzI8j6ZxWD_qZnRMS3RquV2ndOfVSUgDUow84j0v6XdbwPH1L67iVhooH2DiyOjX9em-ScXi1NREpsimw20-LhtGPX3Dqf4ElNHeZu9QKnJjw1-tXEXWKj2o8VHC42u6OgqRAJ1Ny3PgeNWIG09Pad05eklxrL96IE6DayMcDJwhvy_3PB135T4k5cyANwp0OiGtuQ2r20yUX-GoPTxcUxd6A4Q" alt="3D printed Fawn French Bulldog figurine" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface-card" data-design-text-token="title-lg">Fawn French Bulldog</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Matte fawn finish · 3 sizes</p>
+                </div>
+                <span class="font-headline text-title-lg text-on-surface-card tabular-nums" data-design-text-token="title-lg">$56.00</span>
+              </header>
+              <a href="../product-detail/ProductDetail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 5. Chocolate Point Siamese -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change">
+            <div class="p-gutter-md pb-0">
+              <div class="w-full aspect-square rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA8AlI8s80YLB0Ya1y4G1nKybyL78oaFjrkNh8_QA79W3PuCt-7X_p7prteUqDgUQrvWt6HkeDSNNp2vrKPWde32j4SbjdhArQGCcHCbf_OUZfJFnkCmzW_cBdm-jDNRueylWwFt62ZQBdyufpvceWv8QE-YVprbcBQLo4mLtshMtcRlAxw41Qk_sHZN5HCZdTBlo66JbI57Y-Wh42TzWXlO-7O8R8gNSBW7-tkP2GKvWkelqW-zapa" alt="3D printed Siamese cat figurine" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface-card" data-design-text-token="title-lg">Chocolate Point Siamese</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Blue-eyed sculpt · 3 sizes</p>
+                </div>
+                <span class="font-headline text-title-lg text-on-surface-card tabular-nums" data-design-text-token="title-lg">$52.00</span>
+              </header>
+              <a href="../product-detail/ProductDetail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 6. Miniature Red Dachshund -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change">
+            <div class="p-gutter-md pb-0">
+              <div class="w-full aspect-square rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPD3vvNdw2XuCHcQQCtAaJg3lRPhmMYo9bnt4htd1OcZFWqYuF0kVSTmZkoEsLP2vLzrILGek2x1UGUf2zL6ON5pZ6zNHG-FMfwVJKt-V5ih825wAcRNQGcGDso0lunv5q9j_FXap3Ket32avRPSKX3c_Aa9yBmRF2QwkelU0aoARWXlgwV4YGXex0eEn12nbqMdFZVjINSazgXmG7uImym75__d9YbvKEzyqlrdysI1AlYqi9kQ" alt="3D printed Miniature Red Dachshund figurine" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface-card" data-design-text-token="title-lg">Miniature Red Dachshund</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Standing alert pose · 3 sizes</p>
+                </div>
+                <span class="font-headline text-title-lg text-on-surface-card tabular-nums" data-design-text-token="title-lg">$50.00</span>
+              </header>
+              <a href="../product-detail/ProductDetail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 7. Playful Tuxedo Cat -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change">
+            <div class="p-gutter-md pb-0">
+              <div class="w-full aspect-square rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBanuVxoqAn75nQXB3HjzpwHycegKU-LOAkNAbQ6gjo-aJh6N8DBJQxhwehdxKgmc7DkxW6Wmgt_KMhDv8mLNlUS-Nc4YmCVYsha_iItPmcyJT9PZPycY8j0vb9Rn3GFiLwXaFn-sBUXPnphmgPB7jPQEgpP2t0_ahuUT5gkOzUVNpxKNqNXiqKYQ6xpEJbDtb7IJWJLNyQXa8GGbnfm35xVuqO1rJA6_tLu35HFOJCOzO7_AXYOyU" alt="3D printed Tuxedo cat figurine" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface-card" data-design-text-token="title-lg">Playful Tuxedo Cat</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Crisp tuxedo coat · 3 sizes</p>
+                </div>
+                <span class="font-headline text-title-lg text-on-surface-card tabular-nums" data-design-text-token="title-lg">$52.00</span>
+              </header>
+              <a href="../product-detail/ProductDetail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 8. Blue Merle Aussie -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change">
+            <div class="p-gutter-md pb-0">
+              <div class="w-full aspect-square rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrCyFUI7Nwu3Jj1NZ2JoSmJ_wZ-cWb8VuwEk8rzIote9CxrGDLfuThRkrZxaDUav7Eg-Q9BE2UaqUymwy0bAfYlT5CkKkT-F5ycZ4LSdSQtxXksgJnqHx3huIj1BOfHMqr7_c7XIsgKgcWDGt8ji3-cKZMttv3-RhAIWDlCT0BzTvORQgqrvCYLKAePY93jPxE8q4pvvxPTwjMBjrOjuDbUn79fBNQ-lztbDwRNzL_KdgZHLoUwejCviV75Uz0BdxdE" alt="3D printed Australian Shepherd figurine" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface-card" data-design-text-token="title-lg">Blue Merle Aussie</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Hand-speckled coat · 3 sizes</p>
+                </div>
+                <span class="font-headline text-title-lg text-on-surface-card tabular-nums" data-design-text-token="title-lg">$62.00</span>
+              </header>
+              <a href="../product-detail/ProductDetail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 9. Holland Lop Bunny -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change">
+            <div class="p-gutter-md pb-0">
+              <div class="w-full aspect-square rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQrygozmoCUJdHKJVmrOsWogUxFEaHLwQdhT8MB0nE-IlHAp1cZmzRv-IvdNq9nPw6uPhgOJ7pF9BvzwcNQ06CkvRHKgBAcKh8dq_dMqJrRU2KG6m2u-5nmssOh2ESwzFUCOpWV-IvQtbmrpyApv5lJGCmOUzPf2q6g6T1DDT-r5HnhEUJ4V5pksN-kj1p6Y_PUml0W8y8it4HqF7ianN10Y3bkKXlK6lYpCCLc_L7ksAPqzp5KRs7uQXf-BvglA" alt="3D printed Holland Lop bunny figurine" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface-card" data-design-text-token="title-lg">Holland Lop Bunny</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Floppy-eared sculpt · 3 sizes</p>
+                </div>
+                <span class="font-headline text-title-lg text-on-surface-card tabular-nums" data-design-text-token="title-lg">$48.00</span>
+              </header>
+              <a href="../product-detail/ProductDetail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View</span>
+              </a>
+            </div>
+          </article>
+
+          <!-- 10. Smiling Shiba Inu -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-card text-on-surface-card rounded-lg border border-outline-variant shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-shadow duration-state-change">
+            <div class="p-gutter-md pb-0">
+              <div class="w-full aspect-square rounded-md bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpUt8QI8d5piD_eG0HKIGXeebm1u6DhTQAO6a3B696p04OJt4Gq-zsYMoFzFg3CYX39LN_SLwLP5VQ3ffu29ripJfyUS5TXMn_0LEc_Vdl1i0KuuNKbjEgZyRzkbPJTJSJsEY6zrYKJLxxUHWVAXAQK4beAK1rUPb2hFvvK_7M7xMJjOjAa79fIJkmgjvaAJkrt4Lh8ys335UhGeu4MWRTSDwSSvu37l6XFEiRmPQvP7p0ymoz" alt="3D printed Smiling Shiba Inu figurine" class="w-full h-full object-cover">
+              </div>
+            </div>
+            <div class="p-gutter-lg flex flex-col gap-gutter-md flex-1 justify-between">
+              <header class="flex items-start justify-between gap-gutter-sm">
+                <div>
+                  <h3 class="font-headline text-title-lg text-on-surface-card" data-design-text-token="title-lg">Smiling Shiba Inu</h3>
+                  <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Curled tail · 3 sizes</p>
+                </div>
+                <span class="font-headline text-title-lg text-on-surface-card tabular-nums" data-design-text-token="title-lg">$56.00</span>
+              </header>
+              <a href="../product-detail/ProductDetail.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-xs px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg hover:bg-primary-hover transition-colors duration-state-change">
+                <span data-design-text-token="label-lg">View</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer Shell -->
+    <footer class="bg-surface-card border-t border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface">3D Pet Shop</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-prose">Custom 3D printed pet figurines sculpted and hand-finished with care for pet lovers everywhere.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-on-surface">Shop</h3>
+          <a href="Homepage.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">All Figurines</a>
+          <a href="../custom-order/CustomOrder.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Custom Photo Order</a>
+          <a href="../shopping-cart/ShoppingCart.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Shopping Cart</a>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-on-surface">Studio Promise</h3>
+          <p class="font-body text-body-sm text-on-surface-muted">30-day happiness guarantee · Free 3D sculpt proof before printing · Plant-based matte resin</p>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    if (menuBtn && mobileMenu) {
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.contains('hidden');
+        mobileMenu.classList.toggle('hidden', !isHidden);
+        menuBtn.setAttribute('aria-expanded', String(isHidden));
+      });
+    }
+  </script>
+
+
+</body></html>
+
+<!-- Product Detail -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Golden Retriever Figurine — 3D Pet Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B35',
+        'on-primary': '#2B2118',
+        'primary-hover': '#F3632D',
+        'primary-container': '#FFEDE8',
+        'on-primary-container': '#832600',
+        'secondary': '#51443A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F7F0E8',
+        'on-secondary-container': '#2B2118',
+        'surface': '#FFF8F0',
+        'on-surface': '#2B2118',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2B2118',
+        'surface-container-low': '#F7F0E8',
+        'surface-container': '#F2DFD1',
+        'on-surface-muted': '#695C51',
+        'outline': '#837468',
+        'outline-variant': '#E8E1DA',
+        'success': '#1B6D24',
+        'on-success': '#FFFFFF',
+        'success-container': '#C8FFBF',
+        'on-success-container': '#003909',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header Shell -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../homepage/Homepage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">3D Pet Shop</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../homepage/Homepage.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Shop Figurines</a>
+          <a href="../custom-order/CustomOrder.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Custom Order</a>
+          <a href="ProductDetail.html" class="font-label text-label-lg text-on-primary-container border-b-2 border-primary pb-0.5" data-design-text-token="label-lg">3D Preview</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../custom-order/CustomOrder.html" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span>
+            <span data-design-text-token="label-md">Custom Pet</span>
+          </a>
+          <a href="../shopping-cart/ShoppingCart.html" aria-label="Shopping cart" class="relative inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded-lg bg-surface-card border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-md hidden sm:inline" data-design-text-token="label-md">Cart</span>
+            <span id="header-cart-count" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl">
+      <!-- Breadcrumb -->
+      <nav aria-label="Breadcrumb" class="flex items-center gap-gutter-sm font-body text-body-sm text-on-surface-muted mb-gutter-lg">
+        <a href="../homepage/Homepage.html" class="hover:text-on-surface">Shop Figurines</a>
+        <span aria-hidden="true">/</span>
+        <span class="text-on-surface font-medium">Golden Retriever Figurine</span>
+      </nav>
+
+      <!-- Product Detail 2-column layout -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left: Interactive 3D Viewer -->
+        <section aria-label="Interactive 3D Viewer" class="lg:col-span-7 bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span class="inline-flex items-center gap-gutter-xs px-3 py-1 rounded-full bg-surface-container-low text-on-surface font-label text-label-sm">
+              <span class="material-symbols-outlined" aria-hidden="true">3d_rotation</span>
+              <span id="viewer-angle-label" data-design-text-token="label-sm">Interactive 3D View · 0° Front</span>
+            </span>
+            <button type="button" id="toggle-spin-btn" class="inline-flex items-center gap-gutter-xs px-3 py-1.5 rounded-md border border-outline-variant text-on-surface font-label text-label-sm hover:bg-surface-container-low transition-colors duration-state-change">
+              <span class="material-symbols-outlined" aria-hidden="true">autorenew</span>
+              <span>Auto-Rotate</span>
+            </button>
+          </div>
+
+          <!-- 3D Viewport -->
+          <div class="relative rounded-md bg-surface-container-low overflow-hidden aspect-square flex items-center justify-center p-gutter-xl" style="perspective: 900px;">
+            <img id="figurine-3d-stage" src="https://lh3.googleusercontent.com/aida/ALJJyrA1HCXHpEk9Ra9uMhm2zhlFDbevVCZD5SZjtjJeWoMSj7q5o7LwPsFjYwLQV6LWcCVLqL0UgZOGyTkad4qzaAaMUq8Qh3ybAHXueQCeqGj8fWbyqueU84e0NRokC22bQQYpJnmyCNJFs0TNb0RU82EuELB45T2Ijj6JzH8TjiPDXVVxVM3TQVDCaDJWYceBC3g6ke4HWWI-qhZU0V2ORM7SzY6znAvfcY-c1utc9w9DwriUsYJpbdCf_etns4I" alt="3D preview of Golden Retriever figurine" class="w-full h-full object-cover rounded-md shadow-md transition-transform duration-surface-enter ease-surface-enter">
+            <div class="absolute bottom-gutter-md left-gutter-md right-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="inline-flex items-center gap-gutter-xs bg-surface-card border border-outline-variant rounded-full px-3 py-1.5 shadow-sm">
+                <button type="button" data-angle="0" class="angle-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm">Front</button>
+                <button type="button" data-angle="20" class="angle-btn px-2.5 py-1 rounded-full text-on-surface font-label text-label-sm hover:bg-surface-container-low">45°</button>
+                <button type="button" data-angle="-20" class="angle-btn px-2.5 py-1 rounded-full text-on-surface font-label text-label-sm hover:bg-surface-container-low">Side</button>
+                <button type="button" data-angle="12" class="angle-btn px-2.5 py-1 rounded-full text-on-surface font-label text-label-sm hover:bg-surface-container-low">Top</button>
+              </div>
+              <div class="inline-flex items-center gap-gutter-xs bg-surface-card border border-outline-variant rounded-full p-1 shadow-sm">
+                <button type="button" id="zoom-out-btn" aria-label="Zoom out" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+                  <span class="material-symbols-outlined" aria-hidden="true">remove</span>
+                </button>
+                <button type="button" id="zoom-in-btn" aria-label="Zoom in" class="w-8 h-8 rounded-full inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <p class="font-body text-body-sm text-on-surface-muted text-center" data-design-text-token="body-sm">
+            Click angle presets or toggle Auto-Rotate to inspect surface sculpt details before ordering.
+          </p>
+        </section>
+
+        <!-- Right: Product Configuration -->
+        <section class="lg:col-span-5 bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <div class="flex items-center gap-gutter-xs text-on-primary-container font-label text-label-md">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+              <span>4.9 (184 verified reviews)</span>
+            </div>
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Golden Retriever Figurine</h1>
+            <p id="product-price" class="font-headline text-headline-md text-on-surface tabular-nums" data-design-text-token="headline-md">$58.00</p>
+            <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+              Sculpted in high-detail matte resin and hand-painted with warm honey highlights. Includes a felt-lined keepsake base.
+            </p>
+          </div>
+
+          <!-- Size Selector S / M / L -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Select Size</span>
+              <span id="selected-size-label" class="font-body text-body-sm text-on-surface-muted">Medium (5 inches)</span>
+            </div>
+            <div class="grid grid-cols-3 gap-gutter-sm">
+              <button type="button" data-size="S" data-price="44.00" data-desc="Small (3.5 inches)" class="size-btn flex flex-col items-center justify-center py-3 px-2 rounded-lg border border-outline-variant bg-surface-card text-on-surface hover:border-primary transition-colors duration-state-change">
+                <span class="font-headline text-title-lg">S</span>
+                <span class="font-body text-label-sm text-on-surface-muted tabular-nums">$44</span>
+              </button>
+              <button type="button" data-size="M" data-price="58.00" data-desc="Medium (5 inches)" class="size-btn flex flex-col items-center justify-center py-3 px-2 rounded-lg border-2 border-primary bg-primary-container text-on-primary-container transition-colors duration-state-change">
+                <span class="font-headline text-title-lg">M</span>
+                <span class="font-body text-label-sm tabular-nums">$58</span>
+              </button>
+              <button type="button" data-size="L" data-price="76.00" data-desc="Large (7 inches)" class="size-btn flex flex-col items-center justify-center py-3 px-2 rounded-lg border border-outline-variant bg-surface-card text-on-surface hover:border-primary transition-colors duration-state-change">
+                <span class="font-headline text-title-lg">L</span>
+                <span class="font-body text-label-sm text-on-surface-muted tabular-nums">$76</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Color Selector -->
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-center justify-between">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Coat Color / Finish</span>
+              <span id="selected-color-label" class="font-body text-body-sm text-on-surface-muted">Natural Honey</span>
+            </div>
+            <div class="grid grid-cols-2 gap-gutter-sm">
+              <button type="button" data-color="Natural Honey" class="color-btn flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg border-2 border-primary bg-primary-container text-on-primary-container text-left">
+                <span class="w-5 h-5 rounded-full bg-primary border border-outline-variant shrink-0"></span>
+                <span class="font-label text-label-md">Natural Honey</span>
+              </button>
+              <button type="button" data-color="Warm Cream" class="color-btn flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg border border-outline-variant bg-surface-card text-on-surface text-left hover:border-primary">
+                <span class="w-5 h-5 rounded-full bg-surface-container border border-outline-variant shrink-0"></span>
+                <span class="font-label text-label-md">Warm Cream</span>
+              </button>
+              <button type="button" data-color="Espresso Brown" class="color-btn flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg border border-outline-variant bg-surface-card text-on-surface text-left hover:border-primary">
+                <span class="w-5 h-5 rounded-full bg-secondary border border-outline-variant shrink-0"></span>
+                <span class="font-label text-label-md">Espresso Brown</span>
+              </button>
+              <button type="button" data-color="Sandstone Matte" class="color-btn flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg border border-outline-variant bg-surface-card text-on-surface text-left hover:border-primary">
+                <span class="w-5 h-5 rounded-full bg-outline border border-outline-variant shrink-0"></span>
+                <span class="font-label text-label-md">Sandstone Matte</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Add to Cart Button -->
+          <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+            <button type="button" id="add-to-cart-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-4 rounded-lg bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover transition-colors duration-state-change">
+              <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+              <span data-design-text-token="label-lg">Add to Cart — $58.00</span>
+            </button>
+            <div id="added-feedback" class="hidden items-center justify-between px-4 py-2.5 rounded-md bg-success-container text-on-success-container font-label text-label-md">
+              <span>Added to your cart!</span>
+              <a href="../shopping-cart/ShoppingCart.html" class="underline font-semibold">View Cart</a>
+            </div>
+          </div>
+
+          <!-- Studio Guarantees -->
+          <ul class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-sm font-body text-body-sm text-on-surface-muted">
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span>
+              <span>Free 3D digital proof before printing</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span>
+              <span>Ships in 5–7 business days from our studio</span>
+            </li>
+            <li class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-success" aria-hidden="true">check_circle</span>
+              <span>30-day replacement guarantee</span>
+            </li>
+          </ul>
+        </section>
+
+      </div>
+    </main>
+
+    <!-- Footer Shell -->
+    <footer class="bg-surface-card border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface">3D Pet Shop</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-prose">Custom 3D printed pet figurines sculpted and hand-finished with care for pet lovers everywhere.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-on-surface">Shop</h3>
+          <a href="../homepage/Homepage.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">All Figurines</a>
+          <a href="../custom-order/CustomOrder.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Custom Photo Order</a>
+          <a href="../shopping-cart/ShoppingCart.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Shopping Cart</a>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-on-surface">Studio Promise</h3>
+          <p class="font-body text-body-sm text-on-surface-muted">30-day happiness guarantee · Free 3D sculpt proof before printing · Plant-based matte resin</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const stage = document.getElementById('figurine-3d-stage');
+    const angleLabel = document.getElementById('viewer-angle-label');
+    const priceEl = document.getElementById('product-price');
+    const addBtn = document.getElementById('add-to-cart-btn');
+    const sizeLabel = document.getElementById('selected-size-label');
+    const colorLabel = document.getElementById('selected-color-label');
+    const addedFeedback = document.getElementById('added-feedback');
+    const cartCount = document.getElementById('header-cart-count');
+
+    let currentAngle = 0;
+    let currentScale = 1;
+    let currentPrice = '58.00';
+    let spinInterval = null;
+
+    function updateStage() {
+      stage.style.transform = `rotateY(${currentAngle}deg) scale(${currentScale})`;
+    }
+
+    document.querySelectorAll('.angle-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentAngle = Number(btn.dataset.angle);
+        angleLabel.textContent = `Interactive 3D View · ${btn.textContent}`;
+        document.querySelectorAll('.angle-btn').forEach(b => {
+          b.className = 'angle-btn px-2.5 py-1 rounded-full text-on-surface font-label text-label-sm hover:bg-surface-container-low';
+        });
+        btn.className = 'angle-btn px-2.5 py-1 rounded-full bg-primary text-on-primary font-label text-label-sm';
+        updateStage();
+      });
+    });
+
+    document.getElementById('zoom-in-btn').addEventListener('click', () => {
+      currentScale = Math.min(1.25, currentScale + 0.1);
+      updateStage();
+    });
+    document.getElementById('zoom-out-btn').addEventListener('click', () => {
+      currentScale = Math.max(0.85, currentScale - 0.1);
+      updateStage();
+    });
+
+    document.getElementById('toggle-spin-btn').addEventListener('click', () => {
+      if (spinInterval) {
+        clearInterval(spinInterval);
+        spinInterval = null;
+      } else {
+        spinInterval = setInterval(() => {
+          currentAngle = (currentAngle + 15) % 360;
+          updateStage();
+        }, 300);
+      }
+    });
+
+    document.querySelectorAll('.size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        currentPrice = btn.dataset.price;
+        priceEl.textContent = `$${currentPrice}`;
+        sizeLabel.textContent = btn.dataset.desc;
+        addBtn.querySelector('span:last-child').textContent = `Add to Cart — $${currentPrice}`;
+        document.querySelectorAll('.size-btn').forEach(b => {
+          b.className = 'size-btn flex flex-col items-center justify-center py-3 px-2 rounded-lg border border-outline-variant bg-surface-card text-on-surface hover:border-primary transition-colors duration-state-change';
+        });
+        btn.className = 'size-btn flex flex-col items-center justify-center py-3 px-2 rounded-lg border-2 border-primary bg-primary-container text-on-primary-container transition-colors duration-state-change';
+      });
+    });
+
+    document.querySelectorAll('.color-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        colorLabel.textContent = btn.dataset.color;
+        document.querySelectorAll('.color-btn').forEach(b => {
+          b.className = 'color-btn flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg border border-outline-variant bg-surface-card text-on-surface text-left hover:border-primary';
+        });
+        btn.className = 'color-btn flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-lg border-2 border-primary bg-primary-container text-on-primary-container text-left';
+      });
+    });
+
+    addBtn.addEventListener('click', () => {
+      addedFeedback.classList.remove('hidden');
+      addedFeedback.classList.add('flex');
+      cartCount.querySelector('span').textContent = '3';
+    });
+  </script>
+
+
+</body></html>
+
+<!-- Shopping Cart -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart — 3D Pet Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B35',
+        'on-primary': '#2B2118',
+        'primary-hover': '#F3632D',
+        'primary-container': '#FFEDE8',
+        'on-primary-container': '#832600',
+        'secondary': '#51443A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F7F0E8',
+        'on-secondary-container': '#2B2118',
+        'surface': '#FFF8F0',
+        'on-surface': '#2B2118',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2B2118',
+        'surface-container-low': '#F7F0E8',
+        'surface-container': '#F2DFD1',
+        'on-surface-muted': '#695C51',
+        'outline': '#837468',
+        'outline-variant': '#E8E1DA',
+        'success': '#1B6D24',
+        'on-success': '#FFFFFF',
+        'success-container': '#C8FFBF',
+        'on-success-container': '#003909',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header Shell -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../homepage/Homepage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">3D Pet Shop</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../homepage/Homepage.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Shop Figurines</a>
+          <a href="../custom-order/CustomOrder.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Custom Order</a>
+          <a href="../product-detail/ProductDetail.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">3D Preview</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../custom-order/CustomOrder.html" class="hidden sm:inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded-lg bg-surface-container-low text-on-surface font-label text-label-md hover:bg-surface-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">add_a_photo</span>
+            <span data-design-text-token="label-md">Custom Pet</span>
+          </a>
+          <a href="ShoppingCart.html" aria-label="Shopping cart" class="relative inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded-lg bg-primary-container border border-primary text-on-primary-container">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-md hidden sm:inline" data-design-text-token="label-md">Cart</span>
+            <span id="cart-badge" data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm mb-gutter-xl">
+        <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Your Shopping Cart</h1>
+        <a href="../homepage/Homepage.html" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-on-surface">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span>Continue Shopping</span>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-start">
+        <!-- Cart Items (2 cols desktop, 1 col mobile) -->
+        <section aria-label="Cart items" class="lg:col-span-2 flex flex-col gap-gutter-md">
+          <!-- Item 1 -->
+          <article class="cart-item bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md" data-unit-price="58">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1HCXHpEk9Ra9uMhm2zhlFDbevVCZD5SZjtjJeWoMSj7q5o7LwPsFjYwLQV6LWcCVLqL0UgZOGyTkad4qzaAaMUq8Qh3ybAHXueQCeqGj8fWbyqueU84e0NRokC22bQQYpJnmyCNJFs0TNb0RU82EuELB45T2Ijj6JzH8TjiPDXVVxVM3TQVDCaDJWYceBC3g6ke4HWWI-qhZU0V2ORM7SzY6znAvfcY-c1utc9w9DwriUsYJpbdCf_etns4I" alt="Golden Retriever Figurine" class="w-24 h-24 rounded-md object-cover bg-surface-container-low shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Golden Retriever Figurine</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Size: Medium (5&#34;) · Coat: Natural Honey</p>
+                <p class="font-label text-label-md text-on-surface tabular-nums">$58.00 each</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between w-full sm:w-auto gap-gutter-lg">
+              <div class="inline-flex items-center border border-outline-variant rounded-md bg-surface">
+                <button type="button" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-l-md" aria-label="Decrease quantity">
+                  <span class="material-symbols-outlined" aria-hidden="true">remove</span>
+                </button>
+                <span class="qty-val w-10 text-center font-label text-label-lg tabular-nums">1</span>
+                <button type="button" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-r-md" aria-label="Increase quantity">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                </button>
+              </div>
+              <span class="line-total font-headline text-title-lg text-on-surface tabular-nums min-w-[72px] text-right">$58.00</span>
+            </div>
+          </article>
+
+          <!-- Item 2 -->
+          <article class="cart-item bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-md" data-unit-price="52">
+            <div class="flex items-center gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQdrcQ_hsBtFXMxEwvZEPr2yNECUPzPLyOkqTiIuXPCTtAaBOAd8Q07hebWga4_Nf1HqPiHJwRu0jpIgiy6VbSpsEq5_zlSVqzGIBV8NUYfxh4eo33koI8kW6QeInbRGWaAOn2t2NKCF6mVDXkk80LD6gayNMJ7HYg5Ov0TvQa5PggeMKd817HUjBQJIkvu-NAOjGHm9C-WFVMJuFOeUSnoEERmthjueEnXoc_qoNDL68HFHWKFkk" alt="Calico Studio Cat Figurine" class="w-24 h-24 rounded-md object-cover bg-surface-container-low shrink-0">
+              <div class="flex flex-col gap-gutter-xs">
+                <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Calico Studio Cat</h2>
+                <p class="font-body text-body-sm text-on-surface-muted" data-design-text-token="body-sm">Size: Medium (5&#34;) · Finish: Hand-Painted Matte</p>
+                <p class="font-label text-label-md text-on-surface tabular-nums">$52.00 each</p>
+              </div>
+            </div>
+
+            <div class="flex items-center justify-between w-full sm:w-auto gap-gutter-lg">
+              <div class="inline-flex items-center border border-outline-variant rounded-md bg-surface">
+                <button type="button" class="qty-dec w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-l-md" aria-label="Decrease quantity">
+                  <span class="material-symbols-outlined" aria-hidden="true">remove</span>
+                </button>
+                <span class="qty-val w-10 text-center font-label text-label-lg tabular-nums">1</span>
+                <button type="button" class="qty-inc w-9 h-9 inline-flex items-center justify-center text-on-surface hover:bg-surface-container-low rounded-r-md" aria-label="Increase quantity">
+                  <span class="material-symbols-outlined" aria-hidden="true">add</span>
+                </button>
+              </div>
+              <span class="line-total font-headline text-title-lg text-on-surface tabular-nums min-w-[72px] text-right">$52.00</span>
+            </div>
+          </article>
+        </section>
+
+        <!-- Order Summary -->
+        <aside aria-label="Order Summary" class="bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Order Summary</h2>
+
+          <div class="flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-md font-body text-body-md">
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-muted">Subtotal</span>
+              <span id="summary-subtotal" class="text-on-surface tabular-nums">$110.00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-muted">Shipping</span>
+              <span class="text-success font-medium">Free</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-muted">Estimated Tax</span>
+              <span id="summary-tax" class="text-on-surface tabular-nums">$8.80</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-title-lg text-on-surface">Order Total</span>
+            <span id="summary-total" class="font-headline text-headline-md text-on-surface tabular-nums">$118.80</span>
+          </div>
+
+          <a href="../checkout/Checkout.html" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-4 rounded-lg bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Proceed to Checkout</span>
+            <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
+          </a>
+
+          <div class="flex items-center justify-center gap-gutter-sm font-body text-body-sm text-on-surface-muted">
+            <span class="material-symbols-outlined text-success" aria-hidden="true">lock</span>
+            <span>Secure checkout · 30-day guarantee</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer Shell -->
+    <footer class="bg-surface-card border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface">3D Pet Shop</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-prose">Custom 3D printed pet figurines sculpted and hand-finished with care for pet lovers everywhere.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-on-surface">Shop</h3>
+          <a href="../homepage/Homepage.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">All Figurines</a>
+          <a href="../custom-order/CustomOrder.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Custom Photo Order</a>
+          <a href="ShoppingCart.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Shopping Cart</a>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-on-surface">Studio Promise</h3>
+          <p class="font-body text-body-sm text-on-surface-muted">30-day happiness guarantee · Free 3D sculpt proof before printing · Plant-based matte resin</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    function recalcCart() {
+      let subtotal = 0;
+      let totalQty = 0;
+      document.querySelectorAll('.cart-item').forEach(item => {
+        const unit = Number(item.dataset.unitPrice);
+        const qty = Number(item.querySelector('.qty-val').textContent);
+        const line = unit * qty;
+        item.querySelector('.line-total').textContent = `$${line.toFixed(2)}`;
+        subtotal += line;
+        totalQty += qty;
+      });
+      const tax = subtotal * 0.08;
+      const total = subtotal + tax;
+      document.getElementById('summary-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      document.getElementById('summary-tax').textContent = `$${tax.toFixed(2)}`;
+      document.getElementById('summary-total').textContent = `$${total.toFixed(2)}`;
+      document.getElementById('cart-badge').querySelector('span').textContent = String(totalQty);
+    }
+
+    document.querySelectorAll('.cart-item').forEach(item => {
+      const valEl = item.querySelector('.qty-val');
+      item.querySelector('.qty-inc').addEventListener('click', () => {
+        valEl.textContent = String(Number(valEl.textContent) + 1);
+        recalcCart();
+      });
+      item.querySelector('.qty-dec').addEventListener('click', () => {
+        const next = Math.max(1, Number(valEl.textContent) - 1);
+        valEl.textContent = String(next);
+        recalcCart();
+      });
+    });
+  </script>
+
+
+</body></html>
+
+<!-- Checkout (Stripe Test Mode) -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout (Stripe Test Mode) — 3D Pet Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B35',
+        'on-primary': '#2B2118',
+        'primary-hover': '#F3632D',
+        'primary-container': '#FFEDE8',
+        'on-primary-container': '#832600',
+        'secondary': '#51443A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F7F0E8',
+        'on-secondary-container': '#2B2118',
+        'surface': '#FFF8F0',
+        'on-surface': '#2B2118',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2B2118',
+        'surface-container-low': '#F7F0E8',
+        'surface-container': '#F2DFD1',
+        'on-surface-muted': '#695C51',
+        'outline': '#837468',
+        'outline-variant': '#E8E1DA',
+        'success': '#1B6D24',
+        'on-success': '#FFFFFF',
+        'success-container': '#C8FFBF',
+        'on-success-container': '#003909',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Focused Checkout Header -->
+    <header class="bg-surface-card border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../shopping-cart/ShoppingCart.html" aria-label="Back to Cart" class="inline-flex items-center gap-gutter-xs font-label text-label-md text-on-surface-muted hover:text-on-surface shrink-0">
+          <span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>
+          <span class="hidden sm:inline">Back to Cart</span>
+        </a>
+
+        <a href="../homepage/Homepage.html" class="flex items-center gap-gutter-sm shrink-0">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-primary text-on-primary">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface">3D Pet Shop</span>
+        </a>
+
+        <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm whitespace-nowrap shrink-0">
+          <span data-design-text-token="label-sm">Stripe Test Mode</span>
+        </span>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl">
+      <!-- Stripe Test Mode Banner -->
+      <div class="mb-gutter-xl bg-warning-container text-on-warning-container rounded-lg px-gutter-lg py-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm border border-outline-variant">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined" aria-hidden="true">science</span>
+          <p class="font-body text-body-sm" data-design-text-token="body-sm">
+            <strong>Stripe Test Mode Active:</strong> No real payment is processed. Use test card <span class="font-semibold tabular-nums">4242 4242 4242 4242</span> with any future expiry.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-start">
+        <!-- Left: Shipping & Stripe Payment -->
+        <form id="checkout-form" class="lg:col-span-2 flex flex-col gap-gutter-lg">
+          <!-- Shipping Details -->
+          <section class="bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-md">
+            <h1 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Shipping Details</h1>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Full Name</span>
+                <input type="text" value="Claire Bennett" class="w-full px-4 py-3 rounded-md bg-surface-card text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container">
+              </label>
+
+              <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Email for 3D Proof</span>
+                <input type="email" value="claire.bennett@studio-mail.test" class="w-full px-4 py-3 rounded-md bg-surface-card text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container">
+              </label>
+            </div>
+
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">Street Address</span>
+              <input type="text" value="742 Evergreen Terrace, Apt 4B" class="w-full px-4 py-3 rounded-md bg-surface-card text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container">
+            </label>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">City</span>
+                <input type="text" value="Brooklyn" class="w-full px-4 py-3 rounded-md bg-surface-card text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">State</span>
+                <input type="text" value="NY" class="w-full px-4 py-3 rounded-md bg-surface-card text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">ZIP Code</span>
+                <input type="text" value="11201" class="w-full px-4 py-3 rounded-md bg-surface-card text-on-surface border border-outline-variant font-body text-body-md tabular-nums focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container">
+              </label>
+            </div>
+          </section>
+
+          <!-- Stripe Payment Element -->
+          <section class="bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Payment Method</h2>
+              <span class="font-label text-label-sm text-on-surface-muted flex items-center gap-gutter-xs">
+                <span class="material-symbols-outlined text-success" aria-hidden="true">lock</span>
+                <span>Powered by Stripe (Test Mode)</span>
+              </span>
+            </div>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface">Card Number</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-on-surface-muted absolute left-3.5 pointer-events-none" aria-hidden="true">credit_card</span>
+                <input type="text" value="4242 4242 4242 4242" inputmode="numeric" class="w-full pl-11 pr-4 py-3 rounded-md bg-surface-card text-on-surface border border-outline-variant font-body text-body-md tabular-nums focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container">
+              </div>
+            </label>
+
+            <div class="grid grid-cols-2 gap-gutter-md">
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">Expiration</span>
+                <input type="text" value="08 / 29" inputmode="numeric" class="w-full px-4 py-3 rounded-md bg-surface-card text-on-surface border border-outline-variant font-body text-body-md tabular-nums focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container">
+              </label>
+              <label class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-on-surface">CVC</span>
+                <input type="text" value="424" inputmode="numeric" class="w-full px-4 py-3 rounded-md bg-surface-card text-on-surface border border-outline-variant font-body text-body-md tabular-nums focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container">
+              </label>
+            </div>
+          </section>
+        </form>
+
+        <!-- Right: Order Summary & Pay -->
+        <aside class="bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">Order Summary</h2>
+
+          <div class="flex flex-col gap-gutter-md border-b border-outline-variant pb-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1HCXHpEk9Ra9uMhm2zhlFDbevVCZD5SZjtjJeWoMSj7q5o7LwPsFjYwLQV6LWcCVLqL0UgZOGyTkad4qzaAaMUq8Qh3ybAHXueQCeqGj8fWbyqueU84e0NRokC22bQQYpJnmyCNJFs0TNb0RU82EuELB45T2Ijj6JzH8TjiPDXVVxVM3TQVDCaDJWYceBC3g6ke4HWWI-qhZU0V2ORM7SzY6znAvfcY-c1utc9w9DwriUsYJpbdCf_etns4I" alt="Golden Retriever" class="w-12 h-12 rounded-md object-cover">
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Golden Retriever</p>
+                  <p class="font-body text-label-sm text-on-surface-muted">Medium · Qty 1</p>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-on-surface tabular-nums">$58.00</span>
+            </div>
+
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQdrcQ_hsBtFXMxEwvZEPr2yNECUPzPLyOkqTiIuXPCTtAaBOAd8Q07hebWga4_Nf1HqPiHJwRu0jpIgiy6VbSpsEq5_zlSVqzGIBV8NUYfxh4eo33koI8kW6QeInbRGWaAOn2t2NKCF6mVDXkk80LD6gayNMJ7HYg5Ov0TvQa5PggeMKd817HUjBQJIkvu-NAOjGHm9C-WFVMJuFOeUSnoEERmthjueEnXoc_qoNDL68HFHWKFkk" alt="Calico Studio Cat" class="w-12 h-12 rounded-md object-cover">
+                <div>
+                  <p class="font-label text-label-md text-on-surface">Calico Studio Cat</p>
+                  <p class="font-body text-label-sm text-on-surface-muted">Medium · Qty 1</p>
+                </div>
+              </div>
+              <span class="font-label text-label-md text-on-surface tabular-nums">$52.00</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm border-b border-outline-variant pb-gutter-md font-body text-body-md">
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-muted">Subtotal</span>
+              <span class="text-on-surface tabular-nums">$110.00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-muted">Shipping</span>
+              <span class="text-success font-medium">Free</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="text-on-surface-muted">Estimated Tax</span>
+              <span class="text-on-surface tabular-nums">$8.80</span>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="font-headline text-title-lg text-on-surface">Total Due</span>
+            <span class="font-headline text-headline-md text-on-surface tabular-nums">$118.80</span>
+          </div>
+
+          <button type="button" id="pay-test-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-4 rounded-lg bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">lock</span>
+            <span data-design-text-token="label-lg">Pay $118.80 (Test Mode)</span>
+          </button>
+
+          <div id="test-success-msg" class="hidden rounded-md bg-success-container text-on-success-container p-gutter-md font-body text-body-sm">
+            Test payment succeeded! Order #PET-4829 confirmed. Your 3D sculpt proof will arrive by email within 48 hours.
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    document.getElementById('pay-test-btn').addEventListener('click', () => {
+      document.getElementById('test-success-msg').classList.remove('hidden');
+    });
+  </script>
+
+
+</body></html>
+
+<!-- Custom Order -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Custom Order — 3D Pet Shop</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#FF6B35',
+        'on-primary': '#2B2118',
+        'primary-hover': '#F3632D',
+        'primary-container': '#FFEDE8',
+        'on-primary-container': '#832600',
+        'secondary': '#51443A',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#F7F0E8',
+        'on-secondary-container': '#2B2118',
+        'surface': '#FFF8F0',
+        'on-surface': '#2B2118',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#2B2118',
+        'surface-container-low': '#F7F0E8',
+        'surface-container': '#F2DFD1',
+        'on-surface-muted': '#695C51',
+        'outline': '#837468',
+        'outline-variant': '#E8E1DA',
+        'success': '#1B6D24',
+        'on-success': '#FFFFFF',
+        'success-container': '#C8FFBF',
+        'on-success-container': '#003909',
+        'warning': '#904D00',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFEDE3',
+        'on-warning-container': '#4D2600',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFEDEA',
+        'on-error-container': '#690005',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'DEFAULT': '16px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['26px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header Shell -->
+    <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-md flex items-center justify-between gap-gutter-md">
+        <a href="../homepage/Homepage.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface rounded-md">
+          <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-primary text-on-primary">
+            <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+          </span>
+          <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">3D Pet Shop</span>
+        </a>
+
+        <nav aria-label="Main navigation" class="hidden md:flex items-center gap-gutter-xl">
+          <a href="../homepage/Homepage.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">Shop Figurines</a>
+          <a href="CustomOrder.html" class="font-label text-label-lg text-on-primary-container border-b-2 border-primary pb-0.5" data-design-text-token="label-lg">Custom Order</a>
+          <a href="../product-detail/ProductDetail.html" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface transition-colors duration-state-change" data-design-text-token="label-lg">3D Preview</a>
+        </nav>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="../shopping-cart/ShoppingCart.html" aria-label="Shopping cart with 2 items" class="relative inline-flex items-center justify-center gap-gutter-xs px-4 py-2.5 rounded-lg bg-surface-card border border-outline-variant text-on-surface hover:bg-surface-container-low transition-colors duration-state-change">
+            <span class="material-symbols-outlined" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-md hidden sm:inline" data-design-text-token="label-md">Cart</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="inline-flex items-center justify-center min-w-6 h-6 px-1.5 rounded-full bg-primary text-on-primary font-label text-label-sm tabular-nums">
+              <span data-design-text-token="label-sm">2</span>
+            </span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs mb-gutter-xl max-w-prose">
+        <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface" data-design-text-token="headline-lg">Custom Pet Figurine Order</h1>
+        <p class="font-body text-body-md text-on-surface-muted text-pretty" data-design-text-token="body-md">
+          Upload a clear photo of your pet and our 3D artists will sculpt a one-of-a-kind keepsake. You&#39;ll review and approve the 3D render before we print.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl items-start">
+        <!-- Custom Order Form (2 cols desktop, 1 col mobile) -->
+        <form id="custom-order-form" class="lg:col-span-2 bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+
+          <!-- Photo Upload -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">1. Upload Your Pet&#39;s Photo</span>
+            <label for="pet-photo-input" class="cursor-pointer rounded-lg border-2 border-dashed border-outline-variant bg-surface-container-low p-gutter-xl flex flex-col items-center justify-center text-center gap-gutter-sm hover:border-primary transition-colors duration-state-change">
+              <span class="inline-flex items-center justify-center w-12 h-12 rounded-full bg-primary-container text-on-primary-container">
+                <span class="material-symbols-outlined" aria-hidden="true">cloud_upload</span>
+              </span>
+              <span class="font-headline text-title-lg text-on-surface">Click to upload pet photo</span>
+              <span class="font-body text-body-sm text-on-surface-muted">JPG or PNG · Front or 3/4 angle works best</span>
+              <input id="pet-photo-input" type="file" accept="image/*" class="sr-only">
+            </label>
+            <div id="photo-preview-box" class="hidden items-center gap-gutter-md p-gutter-md rounded-md bg-surface-container-low border border-outline-variant">
+              <img id="photo-preview-img" src alt="Uploaded pet preview" class="w-16 h-16 rounded-md object-cover">
+              <div>
+                <p id="photo-file-name" class="font-label text-label-md text-on-surface">pet-photo.jpg</p>
+                <p class="font-body text-body-sm text-success">Ready for 3D sculpting</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Pet Name & Pet Type -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">2. Pet&#39;s Name</span>
+              <input type="text" id="pet-name-input" placeholder="e.g., Barnaby" class="w-full px-4 py-3 rounded-md bg-surface-card text-on-surface border border-outline-variant placeholder:text-on-surface-muted font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container">
+            </label>
+
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">3. Pet Type</span>
+              <select id="pet-type-select" class="w-full px-4 py-3 rounded-md bg-surface-card text-on-surface border border-outline-variant font-body text-body-md focus:outline-none focus:border-primary focus:ring-2 focus:ring-primary-container">
+                <option value="Dog">Dog</option>
+                <option value="Cat">Cat</option>
+                <option value="Rabbit / Small Pet">Rabbit / Small Pet</option>
+                <option value="Bird / Exotic">Bird / Exotic</option>
+              </select>
+            </label>
+          </div>
+
+          <!-- Size Selector -->
+          <div class="flex flex-col gap-gutter-sm">
+            <span class="font-label text-label-md text-on-surface" data-design-text-token="label-md">4. Figurine Size</span>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-sm">
+              <button type="button" data-size="S (3.5 in)" data-price="49.00" class="custom-size-btn flex flex-col items-start p-gutter-md rounded-lg border border-outline-variant bg-surface-card text-on-surface hover:border-primary transition-colors duration-state-change">
+                <span class="font-headline text-title-lg">Small · 3.5&#34;</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums">$49.00</span>
+              </button>
+              <button type="button" data-size="M (5 in)" data-price="68.00" class="custom-size-btn flex flex-col items-start p-gutter-md rounded-lg border-2 border-primary bg-primary-container text-on-primary-container transition-colors duration-state-change">
+                <span class="font-headline text-title-lg">Medium · 5&#34;</span>
+                <span class="font-body text-body-sm tabular-nums">$68.00</span>
+              </button>
+              <button type="button" data-size="L (7 in)" data-price="89.00" class="custom-size-btn flex flex-col items-start p-gutter-md rounded-lg border border-outline-variant bg-surface-card text-on-surface hover:border-primary transition-colors duration-state-change">
+                <span class="font-headline text-title-lg">Large · 7&#34;</span>
+                <span class="font-body text-body-sm text-on-surface-muted tabular-nums">$89.00</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-outline-variant">
+            <span class="font-label text-label-md text-on-surface-muted">Custom Sculpt Total</span>
+            <span id="custom-order-price" class="font-headline text-title-lg text-on-surface tabular-nums">$68.00</span>
+          </div>
+
+          <button type="button" id="submit-custom-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-6 py-3.5 rounded-lg bg-primary text-on-primary font-label text-label-lg shadow-sm hover:bg-primary-hover transition-colors duration-state-change">
+            <span data-design-text-token="label-lg">Submit Custom Order</span>
+          </button>
+
+          <div id="custom-order-confirm" class="hidden rounded-md bg-success-container text-on-success-container p-gutter-md font-body text-body-sm">
+            Custom order added! Our studio artists will send your 3D sculpt preview within 48 hours.
+          </div>
+        </form>
+
+        <!-- Right: How Custom Sculpting Works -->
+        <aside class="bg-surface-card rounded-lg border border-outline-variant shadow-sm p-gutter-xl flex flex-col gap-gutter-lg">
+          <h2 class="font-headline text-headline-sm text-on-surface" data-design-text-token="headline-sm">How Custom Orders Work</h2>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-on-primary-container" aria-hidden="true">photo_camera</span>
+              <div>
+                <h3 class="font-headline text-label-lg text-on-surface">Upload a favorite photo</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">Clear natural lighting helps us capture fur markings and collar details.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-on-primary-container" aria-hidden="true">view_in_ar</span>
+              <div>
+                <h3 class="font-headline text-label-lg text-on-surface">Approve your 3D proof</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">We email an interactive 3D sculpt in 48 hours for unlimited tweaks.</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-on-primary-container" aria-hidden="true">brush</span>
+              <div>
+                <h3 class="font-headline text-label-lg text-on-surface">Printed &amp; hand-finished</h3>
+                <p class="font-body text-body-sm text-on-surface-muted">Matte resin print, sealed and shipped safely to your door.</p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer Shell -->
+    <footer class="bg-surface-card border-t border-outline-variant mt-section">
+      <div class="max-w-7xl mx-auto px-gutter-lg py-gutter-xl grid grid-cols-1 lg:grid-cols-3 gap-gutter-xl">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-8 h-8 rounded-md bg-primary text-on-primary">
+              <span class="material-symbols-outlined" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">pets</span>
+            </span>
+            <span class="font-headline text-title-lg text-on-surface">3D Pet Shop</span>
+          </div>
+          <p class="font-body text-body-sm text-on-surface-muted max-w-prose">Custom 3D printed pet figurines sculpted and hand-finished with care for pet lovers everywhere.</p>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-on-surface">Shop</h3>
+          <a href="../homepage/Homepage.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">All Figurines</a>
+          <a href="CustomOrder.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Custom Photo Order</a>
+          <a href="../shopping-cart/ShoppingCart.html" class="font-body text-body-sm text-on-surface-muted hover:text-on-surface">Shopping Cart</a>
+        </div>
+        <div class="flex flex-col gap-gutter-sm">
+          <h3 class="font-headline text-label-lg text-on-surface">Studio Promise</h3>
+          <p class="font-body text-body-sm text-on-surface-muted">30-day happiness guarantee · Free 3D sculpt proof before printing · Plant-based matte resin</p>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const photoInput = document.getElementById('pet-photo-input');
+    const previewBox = document.getElementById('photo-preview-box');
+    const previewImg = document.getElementById('photo-preview-img');
+    const fileNameEl = document.getElementById('photo-file-name');
+    const submitBtn = document.getElementById('submit-custom-btn');
+
+    if (photoInput) {
+      photoInput.addEventListener('change', (e) => {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        fileNameEl.textContent = file.name;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          previewImg.src = ev.target.result;
+          previewBox.classList.remove('hidden');
+          previewBox.classList.add('flex');
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    document.querySelectorAll('.custom-size-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const price = btn.dataset.price;
+        document.getElementById('custom-order-price').textContent = `$${price}`;
+        document.querySelectorAll('.custom-size-btn').forEach(b => {
+          b.className = 'custom-size-btn flex flex-col items-start p-gutter-md rounded-lg border border-outline-variant bg-surface-card text-on-surface hover:border-primary transition-colors duration-state-change';
+        });
+        btn.className = 'custom-size-btn flex flex-col items-start p-gutter-md rounded-lg border-2 border-primary bg-primary-container text-on-primary-container transition-colors duration-state-change';
+      });
+    });
+
+    submitBtn.addEventListener('click', () => {
+      document.getElementById('custom-order-confirm').classList.remove('hidden');
+    });
+  </script>
+
+
+</body></html>

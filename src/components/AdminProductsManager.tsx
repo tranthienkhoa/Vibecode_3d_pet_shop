@@ -1,10 +1,20 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Pencil, Plus, Trash2, Upload } from "lucide-react";
 import type { Product } from "@/data/products";
-import { supabase } from "@/lib/supabase";
+import { supabase, uploadProductImage } from "@/lib/supabase";
+
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
+const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
+
+function formatFileSize(bytes: number): string {
+  if (bytes < 1024 * 1024) {
+    return `${(bytes / 1024).toFixed(1)} KB`;
+  }
+  return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
+}
 
 interface AdminProductsManagerProps {
   initialProducts: Product[];
@@ -27,6 +37,7 @@ export function AdminProductsManager({
   initialError,
 }: AdminProductsManagerProps) {
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [formOpen, setFormOpen] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
@@ -34,6 +45,8 @@ export function AdminProductsManager({
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [image, setImage] = useState("");
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [filePreview, setFilePreview] = useState<string | null>(null);
   const [description, setDescription] = useState("");
   const [size, setSize] = useState("10cm");
   const [modelUrl, setModelUrl] = useState("");
@@ -49,6 +62,11 @@ export function AdminProductsManager({
     setName("");
     setPrice("");
     setImage("");
+    setSelectedFile(null);
+    setFilePreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
     setDescription("");
     setSize("10cm");
     setModelUrl("");
@@ -62,12 +80,52 @@ export function AdminProductsManager({
     setName(product.name);
     setPrice(String(product.price));
     setImage(product.image);
+    setSelectedFile(null);
+    setFilePreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
     setDescription(product.description);
     setSize(product.size || "10cm");
     setModelUrl(product.model_url ?? "");
     setError(null);
     setStatusMessage(null);
     setFormOpen(true);
+  }
+
+  function handleImageFileChange(event: ChangeEvent<HTMLInputElement>) {
+    setError(null);
+    const file = event.target.files?.[0];
+    if (!file) {
+      setSelectedFile(null);
+      setFilePreview(null);
+      return;
+    }
+
+    if (!ALLOWED_IMAGE_TYPES.includes(file.type)) {
+      setError("Please choose a JPG, PNG, or WEBP image.");
+      setSelectedFile(null);
+      setFilePreview(null);
+      event.target.value = "";
+      return;
+    }
+
+    if (file.size > MAX_IMAGE_SIZE) {
+      setError("Image size must be 5MB or less.");
+      setSelectedFile(null);
+      setFilePreview(null);
+      event.target.value = "";
+      return;
+    }
+
+    setSelectedFile(file);
+    const reader = new FileReader();
+    reader.onload = () => {
+      if (typeof reader.result === "string") {
+        setFilePreview(reader.result);
+      }
+    };
+    reader.readAsDataURL(file);
   }
 
   async function handleSave(event: FormEvent<HTMLFormElement>) {
@@ -81,8 +139,12 @@ export function AdminProductsManager({
     }
 
     const parsedPrice = Number(price);
-    if (!name.trim() || !image.trim() || !description.trim()) {
-      setError("Please fill in Name, Image URL, and Description.");
+    if (!name.trim() || !description.trim()) {
+      setError("Please fill in Name and Description.");
+      return;
+    }
+    if (!selectedFile && !image.trim()) {
+      setError("Please upload an image or enter an Image URL.");
       return;
     }
     if (!Number.isFinite(parsedPrice) || parsedPrice <= 0) {
@@ -92,10 +154,27 @@ export function AdminProductsManager({
 
     setSaving(true);
     try {
+      let finalImageUrl = image.trim();
+      if (selectedFile) {
+        try {
+          finalImageUrl = await uploadProductImage(selectedFile);
+        } catch (uploadErr) {
+          const msg =
+            uploadErr instanceof Error ? uploadErr.message : "Upload failed.";
+          setError(`Image upload failed: ${msg}`);
+          return;
+        }
+      }
+
+      if (!finalImageUrl) {
+        setError("Image URL cannot be empty.");
+        return;
+      }
+
       const payload = {
         name: name.trim(),
         price: Math.round(parsedPrice),
-        image: image.trim(),
+        image: finalImageUrl,
         description: description.trim(),
         size: size.trim() || "10cm",
         material: "PLA",
@@ -138,6 +217,11 @@ export function AdminProductsManager({
 
       setFormOpen(false);
       setEditingId(null);
+      setSelectedFile(null);
+      setFilePreview(null);
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
       router.refresh();
     } catch {
       setError("Unexpected error while saving product.");
@@ -333,40 +417,101 @@ export function AdminProductsManager({
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
-            <div className="space-y-1.5 sm:col-span-2">
-              <label
-                htmlFor="product-image"
-                className="block text-sm font-semibold text-foreground"
-              >
-                Image URL *
-              </label>
-              <input
-                id="product-image"
-                type="url"
-                required
-                value={image}
-                onChange={(e) => setImage(e.target.value)}
-                placeholder="https://images.unsplash.com/..."
-                className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary-container"
-              />
-            </div>
-
+          <div className="space-y-3 rounded-xl border border-border bg-secondary/50 p-4">
             <div className="space-y-1.5">
               <label
-                htmlFor="product-size"
+                htmlFor="product-image-file"
                 className="block text-sm font-semibold text-foreground"
               >
-                Size
+                Upload Image (JPG, PNG, WEBP, max 5MB)
               </label>
-              <input
-                id="product-size"
-                type="text"
-                value={size}
-                onChange={(e) => setSize(e.target.value)}
-                placeholder="10cm"
-                className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary-container"
-              />
+              <label
+                htmlFor="product-image-file"
+                className="flex cursor-pointer flex-col items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-border bg-card p-4 text-center transition-colors hover:border-primary"
+              >
+                <Upload className="size-5 text-on-primary-container" />
+                <span className="text-sm font-semibold text-foreground">
+                  Choose File
+                </span>
+                <span className="text-xs text-muted-foreground">
+                  JPG, PNG, or WEBP up to 5MB
+                </span>
+                <input
+                  ref={fileInputRef}
+                  id="product-image-file"
+                  type="file"
+                  accept=".jpg,.jpeg,.png,.webp,image/jpeg,image/png,image/webp"
+                  onChange={handleImageFileChange}
+                  className="sr-only"
+                />
+              </label>
+            </div>
+
+            {(filePreview || image.trim()) && (
+              <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-3">
+                <img
+                  src={filePreview || image.trim()}
+                  alt="Product preview"
+                  className="size-16 shrink-0 rounded-lg bg-secondary object-cover"
+                />
+                <div className="min-w-0">
+                  {selectedFile ? (
+                    <>
+                      <p className="truncate text-sm font-semibold text-foreground">
+                        {selectedFile.name}
+                      </p>
+                      <p className="text-xs text-muted-foreground tabular-nums">
+                        {formatFileSize(selectedFile.size)} · Ready to upload
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="text-sm font-semibold text-foreground">
+                        Current Image
+                      </p>
+                      <p className="truncate text-xs text-muted-foreground">
+                        Kept unless a new file is chosen
+                      </p>
+                    </>
+                  )}
+                </div>
+              </div>
+            )}
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+              <div className="space-y-1.5 sm:col-span-2">
+                <label
+                  htmlFor="product-image"
+                  className="block text-sm font-semibold text-foreground"
+                >
+                  Or paste Image URL
+                </label>
+                <input
+                  id="product-image"
+                  type="url"
+                  value={image}
+                  onChange={(e) => setImage(e.target.value)}
+                  placeholder="https://images.unsplash.com/..."
+                  className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary-container"
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="product-size"
+                  className="block text-sm font-semibold text-foreground"
+                >
+                  Size
+                </label>
+                <input
+                  id="product-size"
+                  type="text"
+                  value={size}
+                  onChange={(e) => setSize(e.target.value)}
+                  placeholder="10cm"
+                  className="w-full rounded-xl border border-border bg-card px-4 py-2.5 text-sm text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary-container"
+                />
+              </div>
             </div>
           </div>
 

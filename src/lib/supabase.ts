@@ -21,3 +21,29 @@ export const isSupabaseConfigured =
   !supabaseAnonKey.includes("placeholder-anon-key");
 
 export const supabase = createClient(supabaseUrl, supabaseAnonKey);
+
+export async function uploadProductImage(file: File): Promise<string> {
+  const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+  const filePath = `${Date.now()}-${safeName}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from("product-images")
+    .upload(filePath, file, {
+      cacheControl: "3600",
+      upsert: false,
+    });
+
+  if (uploadError) {
+    throw new Error(uploadError.message);
+  }
+
+  const { data } = supabase.storage
+    .from("product-images")
+    .getPublicUrl(filePath);
+
+  if (!data?.publicUrl) {
+    throw new Error("Could not retrieve public URL for uploaded image.");
+  }
+
+  return data.publicUrl;
+}

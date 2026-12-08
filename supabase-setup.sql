@@ -71,3 +71,18 @@ create policy "Allow public update on custom_orders"
   on public.custom_orders for update
   using (true)
   with check (true);
+
+-- Storage bucket for product images (public read, anon upload for testing; tighten before launch)
+insert into storage.buckets (id, name, public)
+values ('product-images', 'product-images', true)
+on conflict (id) do nothing;
+
+drop policy if exists "Allow public read on product-images" on storage.objects;
+create policy "Allow public read on product-images"
+  on storage.objects for select
+  using (bucket_id = 'product-images');
+
+drop policy if exists "Allow anon upload to product-images" on storage.objects;
+create policy "Allow anon upload to product-images"
+  on storage.objects for insert
+  with check (bucket_id = 'product-images');

@@ -298,7 +298,7 @@ Kiểm tra pass:
 - Xóa 1 sản phẩm trong /admin, refresh trang chủ thấy mất sản phẩm đó.
 - Đổi [ ] thành [x] ở đầu Phase 8, rồi mới làm Phase 6 Deploy thật.
 
-## Phase 9 - Upload Ảnh Sản Phẩm Lên Supabase Storage - [ ] LÀM TRƯỚC KHI DEPLOY THẬT
+## Phase 9 - Upload Ảnh Sản Phẩm Lên Supabase Storage - [x] LÀM TRƯỚC KHI DEPLOY THẬT
 
 Vấn đề: Phase 8 chỉ cho paste link ảnh (Image URL), không cho upload file ảnh từ máy. Gửi link thì chưa đủ, vì link Unsplash có thể chết, và ảnh thật chụp từ máy in 3D không có link sẵn.
 Mục tiêu: Trong form Add/Edit Product ở /admin/products, chọn file ảnh từ máy, upload lên Supabase Storage, tự lấy link công khai lưu vào bảng products.

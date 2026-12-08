@@ -4,7 +4,6 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
 import { Box, Brush, Camera, Upload } from "lucide-react";
 import { Header } from "@/components/Header";
-import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
 const MAX_FILE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_TYPES = ["image/jpeg", "image/png"];
@@ -70,26 +69,27 @@ export default function CustomOrderPage() {
       return;
     }
 
-    if (!isSupabaseConfigured) {
-      setError("Supabase is not configured. Please check .env.local.");
-      return;
-    }
-
     setSubmitting(true);
     try {
-      const { error: insertError } = await supabase
-        .from("custom_orders")
-        .insert({
-          pet_name: petName.trim(),
-          pet_type: petType,
+      const response = await fetch("/api/custom-orders", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          petName: petName.trim(),
+          petType,
           size,
           note: note.trim(),
-          image_url: imagePreview,
-          status: "New",
-        });
+          imageUrl: imagePreview,
+        }),
+      });
 
-      if (insertError) {
-        setError(`Failed to save order: ${insertError.message}`);
+      const data = (await response.json()) as {
+        ok?: boolean;
+        error?: string;
+      };
+
+      if (!response.ok) {
+        setError(data.error ?? "Failed to save order.");
         return;
       }
 

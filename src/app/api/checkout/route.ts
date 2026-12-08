@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import Stripe from "stripe";
+import { sendOrderConfirmationEmail } from "@/lib/email";
 import {
   getSupabaseAdmin,
   isSupabaseConfigured,
@@ -76,12 +77,24 @@ export async function POST(request: NextRequest) {
       }
     }
 
+    if (customerEmail) {
+      await sendOrderConfirmationEmail({
+        to: customerEmail,
+        orderCode,
+        total,
+      });
+    }
+
+    const emailQuery = customerEmail
+      ? `&email=${encodeURIComponent(customerEmail)}`
+      : "";
+
     if (secretKey === PLACEHOLDER_TEST_KEY) {
       return NextResponse.json({
         simulated: true,
         orderCode,
         total,
-        redirectUrl: `/checkout/success?orderCode=${encodeURIComponent(orderCode)}&total=${total}`,
+        redirectUrl: `/checkout/success?orderCode=${encodeURIComponent(orderCode)}&total=${total}${emailQuery}`,
       });
     }
 
@@ -101,7 +114,7 @@ export async function POST(request: NextRequest) {
         },
         quantity: item.quantity,
       })),
-      success_url: `${origin}/checkout/success?orderCode=${encodeURIComponent(orderCode)}&total=${total}`,
+      success_url: `${origin}/checkout/success?orderCode=${encodeURIComponent(orderCode)}&total=${total}${emailQuery}`,
       cancel_url: `${origin}/checkout?canceled=true`,
     });
 

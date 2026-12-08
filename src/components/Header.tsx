@@ -4,6 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Camera, Menu, PawPrint, ShoppingBag, X } from "lucide-react";
+import { siteConfig } from "@/config/site";
 import { useCart } from "@/context/CartContext";
 
 export function Header() {
@@ -38,7 +39,7 @@ export function Header() {
             <PawPrint className="size-5" />
           </span>
           <span className="font-heading text-lg font-bold tracking-tight text-foreground">
-            3D Pet Shop
+            {siteConfig.siteName}
           </span>
         </Link>
 

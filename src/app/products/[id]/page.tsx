@@ -4,8 +4,17 @@ import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
-import { ArrowLeft, Box, CheckCircle2, ShoppingBag, Star } from "lucide-react";
+import {
+  AlertTriangle,
+  Box,
+  CheckCircle2,
+  ChevronRight,
+  ShoppingBag,
+  Star,
+} from "lucide-react";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
+import { siteConfig } from "@/config/site";
 import { useCart } from "@/context/CartContext";
 import { useToast } from "@/context/ToastContext";
 import { products, type Product } from "@/data/products";
@@ -39,44 +48,109 @@ export default function ProductDetailPage() {
   const fallbackProduct =
     products.find((item) => item.id === params.id) ?? null;
   const [product, setProduct] = useState<Product | null>(fallbackProduct);
+  const [loading, setLoading] = useState(
+    !fallbackProduct && isSupabaseConfigured
+  );
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   useEffect(() => {
     if (!isSupabaseConfigured || !params.id) {
+      setLoading(false);
       return;
     }
 
     let cancelled = false;
     async function loadProduct() {
-      const { data, error } = await supabase
-        .from("products")
-        .select("*")
-        .eq("id", params.id)
-        .maybeSingle();
+      try {
+        const { data, error } = await supabase
+          .from("products")
+          .select("*")
+          .eq("id", params.id)
+          .maybeSingle();
 
-      if (!cancelled && !error && data) {
-        setProduct({
-          id: String(data.id),
-          name: String(data.name),
-          price: Number(data.price),
-          image: String(data.image),
-          description: String(data.description),
-          size: String(data.size ?? "10cm"),
-          material: String(data.material ?? "PLA"),
-          model_url: data.model_url ? String(data.model_url) : null,
-        });
+        if (!cancelled) {
+          if (error) {
+            if (!fallbackProduct) {
+              setLoadError(error.message);
+            }
+          } else if (data) {
+            setProduct({
+              id: String(data.id),
+              name: String(data.name),
+              price: Number(data.price),
+              image: String(data.image),
+              description: String(data.description),
+              size: String(data.size ?? "10cm"),
+              material: String(data.material ?? "PLA"),
+              model_url: data.model_url ? String(data.model_url) : null,
+            });
+          }
+        }
+      } catch (err) {
+        if (!cancelled && !fallbackProduct) {
+          setLoadError(
+            err instanceof Error ? err.message : "Failed to load product."
+          );
+        }
+      } finally {
+        if (!cancelled) {
+          setLoading(false);
+        }
       }
     }
     loadProduct();
     return () => {
       cancelled = true;
     };
-  }, [params.id]);
+  }, [params.id, fallbackProduct]);
 
   const [selectedSize, setSelectedSize] = useState<(typeof SIZES)[number]>(
     SIZES[0]
   );
   const [selectedColor, setSelectedColor] =
     useState<(typeof COLORS)[number]>("White");
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen flex-col bg-background text-foreground">
+        <Header />
+        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:py-10">
+          <div className="mb-6 h-5 w-48 animate-pulse rounded-lg bg-card" />
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="h-[420px] animate-pulse rounded-2xl border border-border bg-card lg:col-span-7" />
+            <div className="h-[420px] animate-pulse rounded-2xl border border-border bg-card lg:col-span-5" />
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
+
+  if (loadError) {
+    return (
+      <div className="flex min-h-screen flex-col bg-background text-foreground">
+        <Header />
+        <main className="mx-auto flex w-full max-w-7xl flex-1 flex-col items-center justify-center px-4 py-16 text-center">
+          <div className="rounded-2xl border border-border bg-card p-10 shadow-sm">
+            <div className="mx-auto mb-3 inline-flex size-12 items-center justify-center rounded-2xl bg-destructive/10 text-destructive">
+              <AlertTriangle className="size-6" />
+            </div>
+            <h1 className="font-heading text-2xl font-bold">
+              Error loading product
+            </h1>
+            <p className="mt-2 text-sm text-muted-foreground">{loadError}</p>
+            <Link
+              href="/"
+              className="mt-6 inline-flex items-center justify-center rounded-xl bg-primary px-6 py-3 text-sm font-semibold text-primary-foreground transition-colors hover:bg-primary-hover"
+            >
+              Back to Catalog
+            </Link>
+          </div>
+        </main>
+        <Footer />
+      </div>
+    );
+  }
 
   if (!product) {
     return (
@@ -98,6 +172,7 @@ export default function ProductDetailPage() {
             </Link>
           </div>
         </main>
+        <Footer />
       </div>
     );
   }
@@ -109,13 +184,23 @@ export default function ProductDetailPage() {
       <Header />
 
       <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-8 sm:px-6 lg:py-10">
-        <Link
-          href="/"
-          className="mb-6 inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-6 flex flex-wrap items-center gap-1.5 text-sm font-medium text-muted-foreground"
         >
-          <ArrowLeft className="size-4" />
-          <span>Back to Catalog</span>
-        </Link>
+          <Link href="/" className="transition-colors hover:text-foreground">
+            Home
+          </Link>
+          <ChevronRight className="size-4 shrink-0" />
+          <Link
+            href="/#shop"
+            className="transition-colors hover:text-foreground"
+          >
+            Shop
+          </Link>
+          <ChevronRight className="size-4 shrink-0" />
+          <span className="font-semibold text-foreground">{product.name}</span>
+        </nav>
 
         <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
           <section
@@ -146,13 +231,18 @@ export default function ProductDetailPage() {
             <div className="space-y-2">
               <div className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-on-primary-container">
                 <Star className="size-4 fill-primary text-primary" />
-                <span>4.9 · Hand-finished {product.material} keepsake</span>
+                <span>
+                  {siteConfig.productDetail.rating} ·{" "}
+                  {siteConfig.productDetail.craftNotePrefix} {product.material}{" "}
+                  {siteConfig.productDetail.craftNoteSuffix}
+                </span>
               </div>
               <h1 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
                 {product.name}
               </h1>
               <p className="font-heading text-2xl font-bold text-foreground tabular-nums">
-                ${finalPrice}
+                {siteConfig.currency.symbol}
+                {finalPrice}
               </p>
               <p className="pt-1 text-sm leading-relaxed text-muted-foreground sm:text-base">
                 {product.description}
@@ -187,7 +277,8 @@ export default function ProductDetailPage() {
                         {size.label} · {size.dimension}
                       </span>
                       <span className="text-xs opacity-80 tabular-nums">
-                        ${sizePrice}
+                        {siteConfig.currency.symbol}
+                        {sizePrice}
                       </span>
                     </button>
                   );
@@ -245,26 +336,25 @@ export default function ProductDetailPage() {
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-[15px] font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"
             >
               <ShoppingBag className="size-4" />
-              <span>Add to Cart — ${finalPrice}</span>
+              <span>
+                Add to Cart — {siteConfig.currency.symbol}
+                {finalPrice}
+              </span>
             </button>
 
             <ul className="flex flex-col gap-2.5 border-t border-border pt-4 text-sm text-muted-foreground">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 shrink-0 text-success" />
-                <span>Free 3D digital proof before printing</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 shrink-0 text-success" />
-                <span>Ships in 5–7 business days from our studio</span>
-              </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="size-4 shrink-0 text-success" />
-                <span>30-day replacement guarantee</span>
-              </li>
+              {siteConfig.productDetail.guarantees.map((guarantee) => (
+                <li key={guarantee} className="flex items-center gap-2">
+                  <CheckCircle2 className="size-4 shrink-0 text-success" />
+                  <span>{guarantee}</span>
+                </li>
+              ))}
             </ul>
           </section>
         </div>
       </main>
+
+      <Footer />
     </div>
   );
 }

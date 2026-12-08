@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Pencil, Plus, Trash2, Upload } from "lucide-react";
@@ -605,9 +606,12 @@ export function AdminProductsManager({
               className="flex flex-col justify-between gap-4 rounded-2xl border border-border bg-card p-4 shadow-sm sm:flex-row sm:items-center sm:p-5"
             >
               <div className="flex items-center gap-4">
-                <img
+                <Image
                   src={product.image}
                   alt={product.name}
+                  width={64}
+                  height={64}
+                  loading="lazy"
                   className="size-16 shrink-0 rounded-xl bg-secondary object-cover"
                 />
                 <div className="min-w-0 space-y-1">

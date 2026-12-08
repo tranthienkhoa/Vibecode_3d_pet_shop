@@ -3,9 +3,10 @@
 import { useMemo, useState } from "react";
 import { Search, X } from "lucide-react";
 import { ProductCard } from "@/components/ProductCard";
+import { siteConfig } from "@/config/site";
 import type { Product } from "@/data/products";
 
-type CategoryFilter = "All" | "Dog" | "Cat" | "Other";
+type CategoryFilter = (typeof siteConfig.categories)[number];
 type PriceFilter = "all" | "under35" | "35to45" | "over45";
 type SortOption = "default" | "price-asc" | "price-desc" | "name-asc";
 
@@ -88,10 +89,10 @@ export function ProductCatalog({ products }: { products: Product[] }) {
       <div className="mb-6 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
         <div>
           <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-            Signature Pet Figurines
+            {siteConfig.catalogTitle}
           </h2>
           <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-            10cm eco-friendly PLA figurines crafted to order
+            {siteConfig.catalogSubtitle}
           </p>
         </div>
         <p className="text-sm font-semibold text-muted-foreground tabular-nums">
@@ -121,9 +122,15 @@ export function ProductCatalog({ products }: { products: Product[] }) {
               className="w-full rounded-xl border border-border bg-background px-3.5 py-2.5 text-sm font-medium text-foreground outline-none focus:border-primary focus:ring-2 focus:ring-primary-container"
             >
               <option value="all">All Prices</option>
-              <option value="under35">Under $35</option>
-              <option value="35to45">$35 – $45</option>
-              <option value="over45">Over $45</option>
+              <option value="under35">
+                Under {siteConfig.currency.symbol}35
+              </option>
+              <option value="35to45">
+                {siteConfig.currency.symbol}35 – {siteConfig.currency.symbol}45
+              </option>
+              <option value="over45">
+                Over {siteConfig.currency.symbol}45
+              </option>
             </select>
           </div>
 
@@ -144,7 +151,7 @@ export function ProductCatalog({ products }: { products: Product[] }) {
 
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            {(["All", "Dog", "Cat", "Other"] as const).map((cat) => {
+            {siteConfig.categories.map((cat) => {
               const isActive = category === cat;
               return (
                 <button

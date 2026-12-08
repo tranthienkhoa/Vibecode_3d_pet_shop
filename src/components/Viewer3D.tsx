@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { Suspense, useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
@@ -72,10 +73,13 @@ export function Viewer3D({
     return (
       <div className="relative aspect-square w-full overflow-hidden rounded-xl border border-border bg-secondary">
         {image ? (
-          <img
+          <Image
             src={image}
             alt={productName}
-            className="h-full w-full object-cover"
+            fill
+            loading="lazy"
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            className="object-cover"
           />
         ) : (
           <div className="flex h-full w-full items-center justify-center text-sm text-muted-foreground">

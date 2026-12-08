@@ -11,8 +11,16 @@ import {
   isSupabaseServiceRoleConfigured,
   supabase,
 } from "@/lib/supabase";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = buildPageMetadata({
+  title: "Admin Products",
+  description: "3D Pet Shop admin dashboard for managing catalog products.",
+  path: "/admin/products",
+  noIndex: true,
+});
 
 const ADMIN_COOKIE = "admin_auth";
 

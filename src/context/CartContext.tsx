@@ -30,6 +30,7 @@ interface CartContextValue {
   getTotal: () => number;
   getItemCount: () => number;
   clearCart: () => void;
+  hydrated: boolean;
 }
 
 const STORAGE_KEY = "3d_pet_shop_cart";
@@ -130,6 +131,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         getTotal,
         getItemCount,
         clearCart,
+        hydrated,
       }}
     >
       {children}

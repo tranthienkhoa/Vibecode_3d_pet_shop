@@ -17,7 +17,7 @@ test.describe("Custom Order", () => {
     ).toBeVisible();
 
     // Upload PNG file -> preview appears
-    const fileInput = page.locator("#pet-photo");
+    const fileInput = page.locator("#pet-photo").first();
     await fileInput.setInputFiles({
       name: "buddy.png",
       mimeType: "image/png",

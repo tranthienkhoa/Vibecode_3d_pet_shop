@@ -25,6 +25,14 @@ Configure these in `.env.local` (and in Vercel Project Settings -> Environment V
 - **Vercel URL:** `<add-your-vercel-url-here-after-deploy>`
 - Import the repository in [Vercel](https://vercel.com/new), add the environment variables above, and deploy.
 
+## How to reuse this template for a new shop
+
+1. Clone this repository and install dependencies with `npm install`.
+2. Edit `src/config/site.ts` to change `siteName`, `tagline`, `colors`, `fonts`, `currency`, `contactEmail`, `socialLinks`, `heroTitle`, `heroDescription`, `features`, and `categories` — no component logic edits needed.
+3. Copy `.env.example` to `.env.local` and configure your Supabase, Stripe, Resend, and `ADMIN_PASSWORD` keys.
+4. Run `supabase-setup.sql` in your new Supabase project, then manage products and upload images at `/admin/products`.
+5. Follow the complete step-by-step instructions and 10-step checklist in [TEMPLATE-GUIDE.md](./TEMPLATE-GUIDE.md).
+
 ## Completed Phases
 
 - Phase 0 - Setup

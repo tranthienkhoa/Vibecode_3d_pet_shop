@@ -171,7 +171,7 @@ export default function CheckoutPage() {
                   htmlFor="customer-email"
                   className="block text-sm font-semibold text-foreground"
                 >
-                  Email (for order tracking)
+                  Email (for order confirmation & tracking)
                 </label>
                 <div className="relative">
                   <Mail className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />

@@ -397,7 +397,7 @@ Mục tiêu: Khách tìm được món muốn mua, đặt xong biết đơn đi 
 Kiểm tra pass: npm run build pass, tìm "corgi" ra đúng 1 sản phẩm, lọc giá dưới $35 ra đúng danh sách, đặt hàng test xong thấy trang success có mã đơn, vào /track thấy trạng thái đơn đó.
 Đổi [ ] thành [x] ở đầu Phase 13.
 
-## Phase 14 - Trang Nội Dung + Pháp Lý + Lỗi - [ ]
+## Phase 14 - Trang Nội Dung + Pháp Lý + Lỗi - [x]
 
 Mục tiêu: Web nhìn như shop thật, có đủ trang để khách tin tưởng và Google không phạt.
 1. Tạo các trang: /about, /contact (form liên hệ lưu vào Supabase), /faq, /shipping, /returns, /privacy, /terms.
@@ -408,7 +408,7 @@ Mục tiêu: Web nhìn như shop thật, có đủ trang để khách tin tưở
 Kiểm tra pass: npm run build pass, mở từng trang /about, /contact, /faq, /shipping, /returns, /privacy, /terms đều hiện đúng nội dung, mở 1 link sai thì thấy trang 404 đẹp, Footer hiện đủ link trên mobile và desktop.
 Đổi [ ] thành [x] ở đầu Phase 14.
 
-## Phase 15 - Email + Newsletter - [ ]
+## Phase 15 - Email + Newsletter - [x]
 
 Mục tiêu: Có đơn mới là Admin biết ngay, khách nhận được xác nhận.
 1. Thêm form Newsletter ở Footer: nhập email, lưu vào bảng newsletter_subscribers trong Supabase, hiện thông báo đã đăng ký.
@@ -417,7 +417,7 @@ Mục tiêu: Có đơn mới là Admin biết ngay, khách nhận được xác 
 Kiểm tra pass: npm run build pass, đăng ký newsletter xong vào Supabase thấy email đó, gửi 1 đơn Custom xong vào /admin thấy đơn đó với status New.
 Đổi [ ] thành [x] ở đầu Phase 15.
 
-## Phase 16 - SEO + Hiệu Năng + Analytics - [ ]
+## Phase 16 - SEO + Hiệu Năng + Analytics - [x]
 
 Mục tiêu: Google tìm được web, web load nhanh, biết khách vào từ đâu.
 1. Thêm metadata cho từng trang: title, description, Open Graph, Twitter Card, canonical.
@@ -437,7 +437,7 @@ Mục tiêu: Sửa code không cần test tay lại từ đầu, chạy 1 lệnh
 Kiểm tra pass: npm run build pass, npm run test:e2e báo tất cả test passed.
 Đổi [ ] thành [x] ở đầu Phase 17.
 
-## Phase 18 - Biến Thành Template Tái Dùng Cho Nhiều Web - [ ]
+## Phase 18 - Biến Thành Template Tái Dùng Cho Nhiều Web - [x]
 
 Mục tiêu: Từ web này clone ra web khác trong 30 phút, chỉ đổi config, không sửa code logic.
 1. Tạo file src/config/site.ts chứa toàn bộ thứ đổi theo từng shop: siteName, tagline, logo, colors, fonts, currency, contactEmail, socialLinks, heroTitle, heroDescription, features, categories.

@@ -1,5 +1,13 @@
 import { Header } from "@/components/Header";
 import { TrackOrderClient } from "@/components/TrackOrderClient";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  title: "Track Your Order",
+  description:
+    "Check the real-time status of your 3D Pet Shop order using your order code or email address.",
+  path: "/track",
+});
 
 export default async function TrackOrderPage({
   searchParams,

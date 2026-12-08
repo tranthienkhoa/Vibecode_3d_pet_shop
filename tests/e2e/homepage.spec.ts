@@ -7,7 +7,7 @@ test.describe("Homepage", () => {
     await page.goto("/");
 
     await expect(
-      page.getByRole("link", { name: "3D Pet Shop" })
+      page.getByRole("banner").getByRole("link", { name: "3D Pet Shop" })
     ).toBeVisible();
     await expect(
       page.getByRole("heading", { name: "Custom 3D Pet Figurines" })

@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { siteConfig } from "@/config/site";
 import type { Product } from "@/data/products";
 
 interface ProductCardProps {
@@ -15,6 +16,7 @@ export function ProductCard({ product }: ProductCardProps) {
             src={product.image}
             alt={product.name}
             fill
+            loading="lazy"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className="object-cover transition-transform duration-300 hover:scale-105"
           />
@@ -28,7 +30,8 @@ export function ProductCard({ product }: ProductCardProps) {
               {product.name}
             </h3>
             <span className="shrink-0 font-heading text-lg font-bold text-foreground tabular-nums">
-              ${product.price}
+              {siteConfig.currency.symbol}
+              {product.price}
             </span>
           </div>
           <p className="line-clamp-2 text-sm leading-relaxed text-muted-foreground">

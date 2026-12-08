@@ -5,8 +5,16 @@ import { redirect } from "next/navigation";
 import { Lock, LogOut, Package, ShoppingBag } from "lucide-react";
 import { Header } from "@/components/Header";
 import { getSupabaseAdmin, isSupabaseConfigured } from "@/lib/supabase";
+import { buildPageMetadata } from "@/lib/seo";
 
 export const dynamic = "force-dynamic";
+
+export const metadata = buildPageMetadata({
+  title: "Admin Orders",
+  description: "3D Pet Shop admin dashboard for managing custom pet orders.",
+  path: "/admin",
+  noIndex: true,
+});
 
 const ADMIN_COOKIE = "admin_auth";
 const STATUSES = ["New", "Printing", "Shipped"] as const;

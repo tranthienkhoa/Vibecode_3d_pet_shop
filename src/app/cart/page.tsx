@@ -10,12 +10,14 @@ import {
   ShoppingBag,
   Trash2,
 } from "lucide-react";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { useCart } from "@/context/CartContext";
 import { useToast } from "@/context/ToastContext";
 
 export default function CartPage() {
-  const { items, updateQuantity, removeFromCart, getTotal } = useCart();
+  const { items, updateQuantity, removeFromCart, getTotal, hydrated } =
+    useCart();
   const { showToast } = useToast();
   const total = getTotal();
 
@@ -37,7 +39,19 @@ export default function CartPage() {
           </Link>
         </div>
 
-        {items.length === 0 ? (
+        {!hydrated ? (
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-3">
+            <div className="space-y-4 lg:col-span-2">
+              {[1, 2].map((i) => (
+                <div
+                  key={i}
+                  className="h-28 animate-pulse rounded-2xl border border-border bg-card"
+                />
+              ))}
+            </div>
+            <div className="h-64 animate-pulse rounded-2xl border border-border bg-card" />
+          </div>
+        ) : items.length === 0 ? (
           <div className="rounded-2xl border border-border bg-card p-10 text-center shadow-sm sm:p-14">
             <div className="mx-auto mb-4 inline-flex size-14 items-center justify-center rounded-2xl bg-primary-container text-on-primary-container">
               <ShoppingBag className="size-7" />
@@ -189,6 +203,8 @@ export default function CartPage() {
           </div>
         )}
       </main>
+
+      <Footer />
     </div>
   );
 }

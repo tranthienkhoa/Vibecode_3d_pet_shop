@@ -8,15 +8,15 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--site-font-body, "Inter", ui-sans-serif, system-ui, sans-serif);
   --font-mono: var(--font-geist-mono);
-  --font-heading: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
-  --color-primary-hover: #f3632d;
-  --color-primary-container: #ffede8;
-  --color-on-primary-container: #832600;
+  --font-heading: var(--site-font-heading, "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
   --color-surface-container-low: #f7f0e8;
   --color-surface-container: #f2dfd1;
-  --color-sage: #7a9b76;
+  --color-sage: var(--sage);
   --color-success: #1b6d24;
   --color-success-container: #c8ffbf;
   --color-on-success-container: #003909;
@@ -69,7 +69,11 @@
   --popover: #ffffff;
   --popover-foreground: #2b2118;
   --primary: #ff6b35;
+  --primary-hover: #f3632d;
   --primary-foreground: #2b2118;
+  --primary-container: #ffede8;
+  --on-primary-container: #832600;
+  --sage: #7a9b76;
   --secondary: #f7f0e8;
   --secondary-foreground: #2b2118;
   --muted: #f7f0e8;
@@ -104,7 +108,11 @@
   --popover: #2b2118;
   --popover-foreground: #fff8f0;
   --primary: #ff6b35;
+  --primary-hover: #f3632d;
   --primary-foreground: #2b2118;
+  --primary-container: #ffede8;
+  --on-primary-container: #832600;
+  --sage: #7a9b76;
   --secondary: #3a2d22;
   --secondary-foreground: #fff8f0;
   --muted: #3a2d22;

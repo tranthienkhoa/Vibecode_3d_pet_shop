@@ -1,15 +1,25 @@
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, PackageSearch } from "lucide-react";
+import { ArrowRight, CheckCircle2, Mail, PackageSearch } from "lucide-react";
 import { Header } from "@/components/Header";
+import { buildPageMetadata } from "@/lib/seo";
+
+export const metadata = buildPageMetadata({
+  title: "Order Confirmed",
+  description:
+    "Thank you for your 3D Pet Shop order. View your order confirmation code and tracking link.",
+  path: "/checkout/success",
+  noIndex: true,
+});
 
 export default async function CheckoutSuccessPage({
   searchParams,
 }: {
-  searchParams: Promise<{ orderCode?: string; total?: string }>;
+  searchParams: Promise<{ orderCode?: string; total?: string; email?: string }>;
 }) {
   const params = await searchParams;
   const orderCode = params.orderCode || "PET-CONFIRMED";
   const total = params.total || "0";
+  const email = params.email?.trim() || "";
 
   return (
     <div className="flex min-h-screen flex-col bg-background text-foreground">
@@ -46,6 +56,15 @@ export default async function CheckoutSuccessPage({
                 ${total}
               </p>
             </div>
+          </div>
+
+          <div className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-border bg-secondary/60 px-4 py-3 text-xs text-muted-foreground sm:text-sm">
+            <Mail className="size-4 shrink-0 text-primary" />
+            <span>
+              {email
+                ? `A confirmation email will be sent to ${email}.`
+                : "A confirmation email will be sent to your email address if provided at checkout."}
+            </span>
           </div>
 
           <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">

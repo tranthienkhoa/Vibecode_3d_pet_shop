@@ -1,8 +1,9 @@
-import Link from "next/link";
-import { Box, Palette, PawPrint, Truck } from "lucide-react";
+import { Box, Palette, Truck } from "lucide-react";
+import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
 import { ProductCatalog } from "@/components/ProductCatalog";
+import { siteConfig, type SiteFeature } from "@/config/site";
 import { products as fallbackProducts, type Product } from "@/data/products";
 import {
   getSupabaseAdmin,
@@ -11,7 +12,22 @@ import {
   supabase,
 } from "@/lib/supabase";
 
+import { buildPageMetadata } from "@/lib/seo";
+
 export const dynamic = "force-dynamic";
+
+export const metadata = buildPageMetadata({
+  title: `${siteConfig.siteName} | ${siteConfig.tagline}`,
+  description: siteConfig.description,
+  path: "/",
+  absoluteTitle: true,
+});
+
+function renderFeatureIcon(icon: SiteFeature["icon"]) {
+  if (icon === "box") return <Box className="size-6" />;
+  if (icon === "palette") return <Palette className="size-6" />;
+  return <Truck className="size-6" />;
+}
 
 async function getProducts(): Promise<Product[]> {
   if (!isSupabaseConfigured) {
@@ -67,105 +83,31 @@ export default async function Home() {
           className="mx-auto max-w-7xl px-4 pb-12 sm:px-6 lg:pb-14"
         >
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-3 lg:gap-6">
-            <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-container text-on-primary-container">
-                <Box className="size-6" />
-              </span>
-              <div>
-                <h2 className="font-heading text-base font-semibold text-foreground">
-                  Free 3D Sculpt Proof
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  Preview and approve your 3D model before we print.
-                </p>
+            {siteConfig.features.map((feature) => (
+              <div
+                key={feature.title}
+                className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm"
+              >
+                <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-container text-on-primary-container">
+                  {renderFeatureIcon(feature.icon)}
+                </span>
+                <div>
+                  <h2 className="font-heading text-base font-semibold text-foreground">
+                    {feature.title}
+                  </h2>
+                  <p className="text-sm text-muted-foreground">
+                    {feature.description}
+                  </p>
+                </div>
               </div>
-            </div>
-
-            <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-container text-on-primary-container">
-                <Palette className="size-6" />
-              </span>
-              <div>
-                <h2 className="font-heading text-base font-semibold text-foreground">
-                  Eco-Friendly Matte PLA
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  Fine 0.05mm precision detail with smooth satin finish.
-                </p>
-              </div>
-            </div>
-
-            <div className="flex items-center gap-4 rounded-2xl border border-border bg-card p-5 shadow-sm">
-              <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-primary-container text-on-primary-container">
-                <Truck className="size-6" />
-              </span>
-              <div>
-                <h2 className="font-heading text-base font-semibold text-foreground">
-                  Insured Studio Delivery
-                </h2>
-                <p className="text-sm text-muted-foreground">
-                  Cushioned keepsake boxes shipped safely to your door.
-                </p>
-              </div>
-            </div>
+            ))}
           </div>
         </section>
 
         <ProductCatalog products={productList} />
       </main>
 
-      <footer className="border-t border-border bg-card">
-        <div className="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 py-10 sm:px-6 lg:grid-cols-3">
-          <div className="flex flex-col gap-3">
-            <div className="flex items-center gap-2.5">
-              <span className="inline-flex size-8 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                <PawPrint className="size-4" />
-              </span>
-              <span className="font-heading text-lg font-bold text-foreground">
-                3D Pet Shop
-              </span>
-            </div>
-            <p className="max-w-prose text-sm text-muted-foreground">
-              Custom 3D printed pet figurines sculpted and hand-finished with
-              care for pet lovers everywhere.
-            </p>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <h3 className="font-heading text-sm font-semibold text-foreground">
-              Shop
-            </h3>
-            <Link
-              href="/"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              All Figurines
-            </Link>
-            <Link
-              href="/custom"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Custom Photo Order
-            </Link>
-            <Link
-              href="/cart"
-              className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-            >
-              Shopping Cart
-            </Link>
-          </div>
-
-          <div className="flex flex-col gap-2">
-            <h3 className="font-heading text-sm font-semibold text-foreground">
-              Studio Promise
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              30-day happiness guarantee · Free 3D sculpt proof before printing
-              · Plant-based matte PLA
-            </p>
-          </div>
-        </div>
-      </footer>
+      <Footer />
     </div>
   );
 }

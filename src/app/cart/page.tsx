@@ -12,9 +12,11 @@ import {
 } from "lucide-react";
 import { Header } from "@/components/Header";
 import { useCart } from "@/context/CartContext";
+import { useToast } from "@/context/ToastContext";
 
 export default function CartPage() {
   const { items, updateQuantity, removeFromCart, getTotal } = useCart();
+  const { showToast } = useToast();
   const total = getTotal();
 
   return (
@@ -120,9 +122,10 @@ export default function CartPage() {
                     <button
                       type="button"
                       aria-label={`Remove ${item.name}`}
-                      onClick={() =>
-                        removeFromCart(item.id, item.size, item.color)
-                      }
+                      onClick={() => {
+                        removeFromCart(item.id, item.size, item.color);
+                        showToast(`Removed "${item.name}" from cart`);
+                      }}
                       className="inline-flex size-9 items-center justify-center rounded-xl text-destructive transition-colors hover:bg-destructive/10"
                     >
                       <Trash2 className="size-4" />

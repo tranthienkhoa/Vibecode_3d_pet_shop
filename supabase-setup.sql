@@ -24,6 +24,16 @@ create table if not exists public.custom_orders (
   created_at timestamp with time zone not null default now()
 );
 
+create table if not exists public.orders (
+  id uuid primary key default gen_random_uuid(),
+  order_code text unique not null,
+  customer_email text,
+  items jsonb not null,
+  total integer not null,
+  status text not null default 'New',
+  created_at timestamp with time zone not null default now()
+);
+
 -- Tightened grants:
 -- Public (anon/authenticated) can only SELECT products and INSERT custom_orders.
 -- Admin mutations (INSERT/UPDATE/DELETE products, SELECT/UPDATE custom_orders, upload images)
@@ -37,9 +47,14 @@ revoke all on public.custom_orders from anon, authenticated;
 grant insert on public.custom_orders to anon, authenticated;
 grant all on public.custom_orders to service_role;
 
+revoke all on public.orders from anon, authenticated;
+grant select, insert on public.orders to anon, authenticated;
+grant all on public.orders to service_role;
+
 -- Enable Row Level Security
 alter table public.products enable row level security;
 alter table public.custom_orders enable row level security;
+alter table public.orders enable row level security;
 
 -- Products policies: public SELECT only
 drop policy if exists "Allow public read on products" on public.products;
@@ -59,6 +74,17 @@ create policy "Allow public insert on custom_orders"
   with check (true);
 
 drop policy if exists "Allow public update on custom_orders" on public.custom_orders;
+
+-- Orders policies: public read/insert for checkout & order tracking
+drop policy if exists "Allow public read on orders" on public.orders;
+create policy "Allow public read on orders"
+  on public.orders for select
+  using (true);
+
+drop policy if exists "Allow public insert on orders" on public.orders;
+create policy "Allow public insert on orders"
+  on public.orders for insert
+  with check (true);
 
 -- Storage bucket for product images: public SELECT only; uploads go through /api/admin/upload
 insert into storage.buckets (id, name, public)

@@ -20,6 +20,11 @@ export function Header() {
       label: "Custom Order",
       active: pathname === "/custom",
     },
+    {
+      href: "/track",
+      label: "Track Order",
+      active: pathname === "/track",
+    },
   ];
 
   return (

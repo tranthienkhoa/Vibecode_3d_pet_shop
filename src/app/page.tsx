@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Box, Palette, PawPrint, Truck } from "lucide-react";
 import { Header } from "@/components/Header";
 import { Hero } from "@/components/Hero";
-import { ProductCard } from "@/components/ProductCard";
+import { ProductCatalog } from "@/components/ProductCatalog";
 import { products as fallbackProducts, type Product } from "@/data/products";
 import {
   getSupabaseAdmin,
@@ -111,30 +111,7 @@ export default async function Home() {
           </div>
         </section>
 
-        <section
-          id="shop"
-          className="mx-auto max-w-7xl px-4 pb-16 sm:px-6 lg:pb-20"
-        >
-          <div className="mb-8 flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
-            <div>
-              <h2 className="font-heading text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
-                Signature Pet Figurines
-              </h2>
-              <p className="mt-1 text-sm text-muted-foreground sm:text-base">
-                10cm eco-friendly PLA figurines crafted to order
-              </p>
-            </div>
-            <p className="text-sm font-semibold text-muted-foreground tabular-nums">
-              Showing {productList.length} figurines
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 items-stretch gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {productList.map((product) => (
-              <ProductCard key={product.id} product={product} />
-            ))}
-          </div>
-        </section>
+        <ProductCatalog products={productList} />
       </main>
 
       <footer className="border-t border-border bg-card">

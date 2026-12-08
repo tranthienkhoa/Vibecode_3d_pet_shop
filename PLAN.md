@@ -386,7 +386,7 @@ Mục tiêu: Web an toàn để lên mạng thật, không còn mật khẩu m�
 Kiểm tra pass: npm run build pass, vào /admin không đăng nhập được bằng admin123 nữa, thử gọi API xóa sản phẩm không có cookie admin thì bị chặn, .env.local không có trên GitHub.
 Đổi [ ] thành [x] ở đầu Phase 12.
 
-## Phase 13 - Trải Nghiệm Mua Hàng Đầy Đủ - [ ]
+## Phase 13 - Trải Nghiệm Mua Hàng Đầy Đủ - [x]
 
 Mục tiêu: Khách tìm được món muốn mua, đặt xong biết đơn đi đâu.
 1. Thêm Search + Filter + Sort ở trang chủ: ô tìm theo tên, lọc theo loại Dog/Cat/Other, lọc theo giá dưới $35 / $35-45 / trên $45, sắp xếp theo giá tăng/giảm và tên A-Z.
@@ -428,7 +428,7 @@ Mục tiêu: Google tìm được web, web load nhanh, biết khách vào từ �
 Kiểm tra pass: npm run build pass, mở View Source thấy meta title/description đúng từng trang, mở /robots.txt và /sitemap.xml được, ảnh sản phẩm load bằng next/image.
 Đổi [ ] thành [x] ở đầu Phase 16.
 
-## Phase 17 - Test Tự Động Playwright - [ ]
+## Phase 17 - Test Tự Động Playwright - [x]
 
 Mục tiêu: Sửa code không cần test tay lại từ đầu, chạy 1 lệnh là test hết.
 1. Cài @playwright/test, tạo folder tests/e2e với 6 file: homepage.spec.ts, product.spec.ts, cart.spec.ts, checkout.spec.ts, custom.spec.ts, admin.spec.ts như đã mô tả trong Phase 12 cũ.

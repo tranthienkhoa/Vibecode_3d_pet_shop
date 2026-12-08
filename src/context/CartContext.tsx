@@ -29,6 +29,7 @@ interface CartContextValue {
   ) => void;
   getTotal: () => number;
   getItemCount: () => number;
+  clearCart: () => void;
 }
 
 const STORAGE_KEY = "3d_pet_shop_cart";
@@ -115,6 +116,10 @@ export function CartProvider({ children }: { children: ReactNode }) {
     return items.reduce((sum, item) => sum + item.quantity, 0);
   }
 
+  function clearCart() {
+    setItems([]);
+  }
+
   return (
     <CartContext.Provider
       value={{
@@ -124,6 +129,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         updateQuantity,
         getTotal,
         getItemCount,
+        clearCart,
       }}
     >
       {children}

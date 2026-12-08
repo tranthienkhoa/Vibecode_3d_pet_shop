@@ -2,12 +2,15 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowLeft, CreditCard, Lock, ShieldCheck } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { ArrowLeft, CreditCard, Lock, Mail, ShieldCheck } from "lucide-react";
 import { Header } from "@/components/Header";
 import { useCart } from "@/context/CartContext";
 
 export default function CheckoutPage() {
-  const { items, getTotal } = useCart();
+  const router = useRouter();
+  const { items, getTotal, clearCart } = useCart();
+  const [customerEmail, setCustomerEmail] = useState("");
   const [loading, setLoading] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
@@ -23,11 +26,15 @@ export default function CheckoutPage() {
       const response = await fetch("/api/checkout", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ items }),
+        body: JSON.stringify({
+          items,
+          customerEmail: customerEmail.trim() || undefined,
+        }),
       });
 
       const data = (await response.json()) as {
         url?: string;
+        redirectUrl?: string;
         simulated?: boolean;
         message?: string;
         error?: string;
@@ -39,7 +46,14 @@ export default function CheckoutPage() {
       }
 
       if (data.url) {
+        clearCart();
         window.location.href = data.url;
+        return;
+      }
+
+      if (data.redirectUrl) {
+        clearCart();
+        router.push(data.redirectUrl);
         return;
       }
 
@@ -150,6 +164,26 @@ export default function CheckoutPage() {
                   <Lock className="size-3.5 text-success" />
                   <span>Stripe Test</span>
                 </span>
+              </div>
+
+              <div className="space-y-1.5">
+                <label
+                  htmlFor="customer-email"
+                  className="block text-sm font-semibold text-foreground"
+                >
+                  Email (for order tracking)
+                </label>
+                <div className="relative">
+                  <Mail className="pointer-events-none absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-muted-foreground" />
+                  <input
+                    id="customer-email"
+                    type="email"
+                    value={customerEmail}
+                    onChange={(e) => setCustomerEmail(e.target.value)}
+                    placeholder="you@example.com"
+                    className="w-full rounded-xl border border-border bg-background py-2.5 pr-4 pl-10 text-sm text-foreground outline-none placeholder:text-muted-foreground focus:border-primary focus:ring-2 focus:ring-primary-container"
+                  />
+                </div>
               </div>
 
               {statusMessage && (

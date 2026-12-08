@@ -7,6 +7,7 @@ import { useParams, useRouter } from "next/navigation";
 import { ArrowLeft, Box, CheckCircle2, ShoppingBag, Star } from "lucide-react";
 import { Header } from "@/components/Header";
 import { useCart } from "@/context/CartContext";
+import { useToast } from "@/context/ToastContext";
 import { products, type Product } from "@/data/products";
 import { isSupabaseConfigured, supabase } from "@/lib/supabase";
 
@@ -34,6 +35,7 @@ export default function ProductDetailPage() {
   const params = useParams<{ id: string }>();
   const router = useRouter();
   const { addToCart } = useCart();
+  const { showToast } = useToast();
   const fallbackProduct =
     products.find((item) => item.id === params.id) ?? null;
   const [product, setProduct] = useState<Product | null>(fallbackProduct);
@@ -237,6 +239,7 @@ export default function ProductDetailPage() {
                   color: selectedColor,
                   quantity: 1,
                 });
+                showToast(`Added "${product.name}" to cart`);
                 router.push("/cart");
               }}
               className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-4 text-[15px] font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary-hover"

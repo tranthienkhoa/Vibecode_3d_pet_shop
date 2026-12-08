@@ -4,6 +4,7 @@ import { useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Pencil, Plus, Trash2, Upload } from "lucide-react";
 import type { Product } from "@/data/products";
+import { useToast } from "@/context/ToastContext";
 
 const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
 const ALLOWED_IMAGE_TYPES = ["image/jpeg", "image/png", "image/webp"];
@@ -36,6 +37,7 @@ export function AdminProductsManager({
   initialError,
 }: AdminProductsManagerProps) {
   const router = useRouter();
+  const { showToast } = useToast();
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [products, setProducts] = useState<Product[]>(initialProducts);
   const [formOpen, setFormOpen] = useState(false);
@@ -206,6 +208,7 @@ export function AdminProductsManager({
           )
         );
         setStatusMessage(`Updated "${payload.name}".`);
+        showToast(`Updated "${payload.name}"`);
       } else {
         const newId = slugify(payload.name);
         const newProduct: Product = { id: newId, ...payload };
@@ -224,6 +227,7 @@ export function AdminProductsManager({
 
         setProducts((prev) => [newProduct, ...prev]);
         setStatusMessage(`Added "${payload.name}".`);
+        showToast(`Saved "${payload.name}"`);
       }
 
       setFormOpen(false);
@@ -271,6 +275,7 @@ export function AdminProductsManager({
 
       setProducts((prev) => prev.filter((item) => item.id !== product.id));
       setStatusMessage(`Deleted "${product.name}".`);
+      showToast(`Deleted "${product.name}"`);
       router.refresh();
     } catch {
       setError("Unexpected error while deleting product.");
@@ -342,6 +347,7 @@ export function AdminProductsManager({
       setProducts((prev) => [...parsedRows, ...prev]);
       setBulkText("");
       setStatusMessage(`Imported ${parsedRows.length} products.`);
+      showToast(`Imported ${parsedRows.length} products`);
       router.refresh();
     } catch {
       setError("Unexpected error during bulk import.");
